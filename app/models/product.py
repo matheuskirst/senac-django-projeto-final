@@ -1,10 +1,22 @@
 from django.db import models
+from django.core.validators import MinLengthValidator
 
 from .product_category import ProductCategory
 
 class Product(models.Model):
-    name = models.CharField(max_length=100)
-    description = models.CharField(max_length=200, null=True)
+    name = models.CharField(
+        max_length=100,
+        validators=[
+            MinLengthValidator(1, "O campo deve conter pelo menos 1 caractere."),
+        ],
+    )
+    description = models.CharField(
+        max_length=200,
+        validators=[
+            MinLengthValidator(1, "O campo deve conter pelo menos 1 caractere."),
+        ],
+        null=True
+    )
 
     category = models.ForeignKey(ProductCategory, null=True, on_delete=models.SET_NULL)
 

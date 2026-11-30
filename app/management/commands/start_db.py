@@ -10,3 +10,5 @@ class Command(BaseCommand):
         management.call_command('insert_categories')
         management.call_command('auto_createsuperuser')
         management.call_command('populate_db')
+
+        print("done")

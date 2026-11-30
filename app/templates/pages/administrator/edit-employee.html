@@ -6,12 +6,12 @@ Editar Funcionário
 {% endblock %}
 
 {% block content %}
-<div class="container-secondary">
+<div class="container-secondary w-4">
     <h1>Editar funcionário</h1>
 
     <form action="" method="post" id="edit-employee-form" class="flex-column">
         {% csrf_token %}
-        <div class="d-flex flex-row gap-3">
+        <div class="d-flex flex-row gap-3 border p-1">
             <div class="d-flex flex-column col">
                 <div class="d-flex flex-column row">
                     <label for="first_name" class="form-label">Nome</label>
