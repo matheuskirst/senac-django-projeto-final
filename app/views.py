@@ -16,7 +16,7 @@ def dashboard(request: HttpRequest) -> HttpResponse:
     elif user.groups.filter(name=OPERATOR_GROUP).exists():
         template_name = "dashboards/operator.html"
 
-    return render(request, template_name)
+    return render(request, "dashboard.html")
 
 def warehouse(request: HttpRequest, id: int) -> HttpResponse:
     template = 'pages/manager/warehouse.html'
