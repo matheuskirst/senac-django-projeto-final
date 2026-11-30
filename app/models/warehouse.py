@@ -2,7 +2,7 @@ from django.db import models
 
 from .employee_profile import EmployeeProfile
 
-class Facility(models.Model):
+class Warehouse(models.Model):
     name = models.CharField(max_length=50)
     address = models.CharField(max_length=50)
 

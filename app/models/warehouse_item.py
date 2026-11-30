@@ -1,11 +1,11 @@
 from django.db import models
 
 from .product import Product
-from .facility import Facility
+from .warehouse import Warehouse
 
-class StockLevel(models.Model):
-    facility = models.ForeignKey(Facility, on_delete=models.CASCADE)
-    product = models.ForeignKey(Product, to_field="sku", db_column="sku", on_delete=models.CASCADE)
+class WarehouseItem(models.Model):
+    facility = models.ForeignKey(Warehouse, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
     location = models.CharField(max_length=50)
     quantity = models.PositiveIntegerField(default=0)
 

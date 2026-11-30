@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Armazéns
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+    <h1>Armazéns</h1>
+
+    <div class="d-flex flex-column justify-content-center">
+        {% if warehouses and warehouses|length > 0 %}
+        <table class="table">
+            <thead>
+                <tr class="table-header-row">
+                    <th class="table-header-cell">Nome</th>
+                    <th class="table-header-cell">Endereço</th>
+                    <th class="table-header-cell">Gerente</th>
+                    <th class="table-header-cell">Registrado em</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for warehouse in warehouses %}
+                <tr class="table-row">
+                    <td class="table-cell">{{ warehouse.name }}</td>
+                    <td class="table-cell">{{ warehouse.address }}</td>
+                    <td class="table-cell">{{ warehouse.manager }}</td>
+                    <td class="table-cell">{{ warehouse.created_at|date:"d/m/Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <h1>Nenhum armazém foi encontrado.</h1>
+        {% endif %}
+    </div>
+    <div class="d-flex">
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-primary w-05">Voltar</a>
+    </div>
+</div>
+{% endblock %}

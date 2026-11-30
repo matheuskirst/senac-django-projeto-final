@@ -1,9 +1,9 @@
 from django.db import models
 
 from .shipment import Shipment
-from .purchase_order_item import PurchaseOrderItem
+from .resupply_order_item import ResupplyOrderItem
 
 class ShipmentItem(models.Model):
     shipment = models.ForeignKey(Shipment)
-    order_item = models.ForeignKey(PurchaseOrderItem, null=True, on_delete=models.SET_NULL)
+    order_item = models.ForeignKey(ResupplyOrderItem, null=True, on_delete=models.SET_NULL)
     received_quantity = models.IntegerField()

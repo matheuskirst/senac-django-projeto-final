@@ -37,8 +37,8 @@
 
 .btn-outline-primary {
     background-color: transparent;
-    border: 1px solid var(--button-primary-bg);
     color: var(--button-primary-bg);
+    border: 1px solid var(--button-primary-bg);
 }
 
 .btn-outline-primary:hover {
@@ -47,11 +47,11 @@
 }
 
 .btn-danger {
-    background-color: red;
+    background-color: #e31616;
     color: var(--button-primary-text);
     border: 1px solid #000000;
 }
 
 .btn-danger:hover {
-    background-color: crimson;
+    background-color: #c00d31;
 }

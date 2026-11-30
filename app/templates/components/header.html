@@ -6,14 +6,11 @@
         </a>
         <div>
             <ul class="navbar-nav">
-                {% if perms.app.can_add_operator %}
+                {% if perms.app.can_view_employeeprofile %}
                 <li class="nav-item">
                     <a href="{% url 'personnel' %}" class="nav-link">Funcionários</a>
                 </li>
                 {% endif %}
-                <li class="nav-item">
-                    <a href="{% url 'inventory' %}" class="nav-link">Inventário</a>
-                </li>
                 <li class="nav-item">
                     <form action="{% url 'logout' %}" method="post" class="container">
                         {% csrf_token %}

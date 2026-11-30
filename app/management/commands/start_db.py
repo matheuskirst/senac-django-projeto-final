@@ -7,5 +7,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         management.call_command('migrate')
         management.call_command('create_groups')
+        management.call_command('insert_categories')
         management.call_command('auto_createsuperuser')
         management.call_command('populate_db')

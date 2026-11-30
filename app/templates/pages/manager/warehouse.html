@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Armazém
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+    <h1>Armazém</h1>
+    <h2>Descrição:</h2>
+    <h3>Nome: {{ facility.name }}</h3>
+    <h3>Endereço: {{ facility.address }}</h3>
+    <h3>Gerente: {{ facility.manager }}</h3>
+    <div class="container">
+        <a href="./inventory" class="btn btn-outline-primary w-05">Inventário</a>
+    </div>
+</div>
+{% endblock %}

@@ -7,23 +7,52 @@ Registrar Produtos
 
 {% block content %}
 <div class="container justify-content-center align-items-center flex-column">
-    <div class="d-flex flex-column">
-        <h1>Registrar Produto</h1>
-    </div>
-    <form action="./" method="post" class="d-flex flex-column gap-3">
-        <div class="d-flex flex-row justify-content-space-between">
-            <div class="d-flex flex-column" style="width: 45%">
-                <label for="name" class="form-label">Nome do produto</label>
-                <input type="text" id="name" name="name" class="form-control">
+    <h1>Registrar produto</h1>
+    <form action="" method="post" class="d-flex flex-column gap-3">
+        {% csrf_token %}
+
+        <div class="d-flex gap-3 flex-wrap">
+            <div class="col">
+                <div>
+                    <label for="name" class="form-label">Nome</label>
+                    <input type="text" id="name" name="name" value="{{ form.name.value|default_if_none:'' }}" class="form-control {% if form.name.errors %}border-danger{% endif %}">
+                    <div>
+                    {% if form.name.errors %}
+                    {% for error in form.name.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
+                <div>
+                    <label for="description" class="form-label">Descrição</label>
+                    <textarea name="description" id="description" rows="5" value="{{ form.description.value|default_if_none:'' }}" class="form-control textarea-1 {% if form.description.errors %}border-danger{% endif %}"></textarea>
+                    <div>
+                    {% if form.description.errors %}
+                    {% for error in form.description.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
             </div>
-            <div class="d-flex flex-column" style="width: 45%">
-                <label for="price" class="form-label">Valor do produto</label>
-                <input type="text" id="price" name="price" class="form-control">
+            <div class="col">
+                <div>
+                    <label for="category" class="form-label">Categoria</label>
+                    <select name="category" id="category" class="form-control {% if form.first_name.errors %}border-danger{% endif %}">
+                        {% if categories %}
+                        {% for category in categories %}
+                        <option value="{{ category.code }}">{{ category.name }}</option>
+                        {% endfor %}
+                        {% endif %}
+                    </select>
+                    <div>
+                    {% if form.category.errors %}
+                    {% for error in form.category.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="d-flex flex-column">
-            <label for="description" class="form-label">Descrição do produto</label>
-            <textarea name="description" id="description" class="form-control textarea-1" rows="5"></textarea>
+
+        <div>
+            <input type="submit" value="Salvar" class="btn btn-primary">
         </div>
     </form>
 </div>

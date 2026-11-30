@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Registrar Armazém
+{% endblock %}
+
+{% block content %}
+<div class="container justify-content-center align-items-center flex-column">
+    <h1>Registrar armazém</h1>
+    <form action="" method="post" class="d-flex flex-column gap-3">
+        {% csrf_token %}
+
+        <div class="d-flex gap-3 flex-wrap">
+            <div class="col">
+                <div>
+                    <label for="name" class="form-label">Nome</label>
+                    <input type="text" id="name" name="name" class="form-control">
+                    <div>
+                    {% if form.name.errors %}
+                    {% for error in form.name.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
+                <div>
+                    <label for="address" class="form-label">Endereço</label>
+                    <input name="address" id="address" class="form-control"></input>
+                    <div>
+                    {% if form.address.errors %}
+                    {% for error in form.address.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div>
+                    <label for="manager" class="form-label">Gerentes</label>
+                    <select name="manager" id="manager" class="form-control">
+                        <option value="" selected hidden>-- Selecione --</option>
+                        {% if managers %}
+                        {% for manager in managers %}
+                        <option value="{{ manager.id }}">{{ manager }}</option>
+                        {% endfor %}
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <input type="submit" value="Salvar" class="btn btn-primary">
+        </div>
+    </form>
+</div>
+{% endblock %}

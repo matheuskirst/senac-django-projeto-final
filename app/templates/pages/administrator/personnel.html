@@ -7,7 +7,10 @@ Funcionários
 
 {% block content %}
 <div class="container-secondary flex-column">
-    <h1>Lista de Funcionários</h1>
+    <div class="d-flex flex-row justify-content-space-between">
+        <h1>Lista de Funcionários</h1>
+        <a href="{% url 'register-employee' %}" class="btn btn-outline-primary align-self-center w-1">+ Registrar</a>
+    </div>
 
     <div class="d-flex justify-content-center">
         <div class="d-flex flex-column justify-content-center w-5">
@@ -15,7 +18,7 @@ Funcionários
                 <form action="" method="get" class="container justify-content-end gap-3">
                     <div class="d-flex flex-column">
                         <label for="search" class="form-label">Nome/CPF</label>
-                        <input type="text" name="search" id="search" class="form-control" value="{{ search.search_field }}">
+                        <input type="search" name="search" id="search" class="form-control" value="{{ search.search_field }}">
                     </div>
                     <div class="d-flex flex-column">
                         <label for="roles" class="form-label">Cargo</label>
@@ -45,7 +48,8 @@ Funcionários
                         <tr class="table-header-row">
                             <th class="table-header-cell">Nome completo</th>
                             <th class="table-header-cell">CPF</th>
-                            <th class="table-header-cell">Cargo</th>
+                            <th class="table-header-cell">Cargos</th>
+                            <th class="table-header-cell">Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -54,7 +58,17 @@ Funcionários
                         <tr class="table-row">
                             <td class="table-cell">{{ employee.first_name }} {{ employee.last_name}}</td>
                             <td class="table-cell">{{ employee.cpf }}</td>
-                            <td class="table-cell">{{ employee.user.groups.first }}</td>
+                            <td class="table-cell">
+                                {% for role in employee.user.groups.all %}
+                                {{ role.name }}
+                                {% endfor %}
+                            </td>
+                            <td class="table-cell">
+                                <div class="d-flex gap-3">
+                                    <a href="./{{ employee.id }}" class="btn btn-outline-primary">Editar</a>
+                                    <button class="btn btn-danger">Remover</button>
+                                </div>
+                            </td>
                         </tr>
                         {% endfor %}
                         {% endif %}

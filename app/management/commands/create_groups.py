@@ -1,25 +1,47 @@
 from django.core.management import BaseCommand
 from django.contrib.auth.models import Group, Permission
 
-from app.groups import ADMINISTRATOR_GROUP, OPERATOR_GROUP
+from app.groups import ADMINISTRATOR_GROUP, MANAGER_GROUP, OPERATOR_GROUP
 
 class Command(BaseCommand):
     help = "Create app groups"
 
     def handle(self, *args, **options):
         try:
-            Group.objects.get_or_create(name=OPERATOR_GROUP)
             Group.objects.get_or_create(name=ADMINISTRATOR_GROUP)
+            Group.objects.get_or_create(name=MANAGER_GROUP)
+            Group.objects.get_or_create(name=OPERATOR_GROUP)
             self.add_admin_permissions()
+            self.add_manager_permissions()
         except Exception as e:
             print(f'Database error: {e}')
 
     def add_admin_permissions(self):
         try:
-            admin_group = Group.objects.get(name=ADMINISTRATOR_GROUP)
-            codenames = ['view_employeeprofile', 'add_employeeprofile', 'change_employeeprofile', 'delete_employeeprofile']
+            group = Group.objects.get(name=ADMINISTRATOR_GROUP)
+            employee_perm = ['view_employeeprofile', 'add_employeeprofile', 'change_employeeprofile', 'delete_employeeprofile']
+            warehouse_perm = ['view_warehouse', 'add_warehouse', 'change_warehouse', 'delete_warehouse']
+            supplier_perm = ['view_supplier', 'add_supplier', 'change_supplier', 'delete_supplier']
+
+            codenames = employee_perm + warehouse_perm + supplier_perm
+
             permissions = Permission.objects.filter(content_type__app_label='app', codename__in=codenames)
             for permission in permissions.all():
-                admin_group.permissions.add(permission)
+                group.permissions.add(permission)
+        except Exception as e:
+            print(f'Database error: {e}')
+
+    def add_manager_permissions(self):
+        try:
+            group = Group.objects.get(name=MANAGER_GROUP)
+            product_perm = ['add_product', 'view_product', 'change_product', 'delete_product']
+            orders_perm = ['add_resupplyorder', 'view_resupplyorder', 'change_resupplyorder', 'delete_resupplyorder']
+            ordersitem_perm = ['add_resupplyorderitem', 'view_resupplyorderitem', 'change_resupplyorderitem', 'delete_resupplyorderitem']
+
+            codenames = product_perm + orders_perm + ordersitem_perm
+
+            permissions = Permission.objects.filter(content_type__app_label='app', codename__in=codenames)
+            for permission in permissions.all():
+                group.permissions.add(permission)
         except Exception as e:
             print(f'Database error: {e}')

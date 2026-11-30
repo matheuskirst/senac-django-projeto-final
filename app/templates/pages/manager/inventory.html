@@ -2,11 +2,67 @@
 {% load static %}
 
 {% block title %}
-Inventário
+{{ facility.name }} - Inventário
 {% endblock %}
 
 {% block content %}
-<div class="d-flex">
-    <h1>Inventário</h1>
+<div class="d-flex flex-column container-secondary">
+    <h1>{{ facility.name }} - Inventário</h1>
+
+    <div class="d-flex justify-content-center">
+        <div class="d-flex flex-column justify-content-center w-5">
+            <div class="d-flex table-topbar">
+                <form action="" method="get" class="container justify-content-end gap-3">
+                    <div class="d-flex flex-column">
+                        <label for="search" class="form-label">Nome</label>
+                        <input type="search" name="search" id="search" class="form-control" value="{{ search.search_field }}">
+                    </div>
+                    <div class="d-flex flex-column">
+                        <label for="roles" class="form-label">Categoria</label>
+                        <select name="roles" id="roles" class="form-control w-1">
+                            <option value="all" selected>Todos</option>
+                            {% if categories %}
+                            {% for category in categories %}
+                            <option value="{{ category.pk }}" {% if search.category|slugify == category.pk|slugify %} selected {% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-05">Buscar</button>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <a href="{% url 'personnel' %}" class="btn btn-outline-primary w-05">Limpar</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="d-flex flex-column justify-content-center">
+                <h3>Itens: {{ personnel|length }}</h3>
+                {% if inventory and inventory|length > 0 %}
+                <table class="table">
+                    <thead>
+                        <tr class="table-header-row">
+                            <th class="table-header-cell">Nome</th>
+                            <th class="table-header-cell">Quantidade</th>
+                            <th class="table-header-cell">Localização</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in inventory %}
+                        <tr class="table-row">
+                            <td class="table-cell">{{ item.product.name }}</td>
+                            <td class="table-cell">{{ item.quantity }}</td>
+                            <td class="table-cell">{{ item.location }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <h1>Nenhum produto foi registrado neste armazém.</h1>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
