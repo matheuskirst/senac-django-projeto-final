@@ -1,0 +1,35 @@
+.collapsible {
+    background-color: var(--body-bg-primary);
+    margin-left: auto;
+    margin-right: auto;
+    font-size: large;
+    
+    &:hover {
+        background-color: #eee;
+    }
+}
+
+.collapsible-title {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px;
+    background-color: transparent;
+    
+    span {
+        font-weight: 600;
+        background-color: transparent;
+    }
+
+    svg {
+        background-color: transparent;
+    }
+}
+
+.collapsible-content {
+    display: flex;
+    justify-content: center;
+    background-color: transparent;
+}

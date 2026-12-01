@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{% static 'styles/forms.css' %}">
     <link rel="stylesheet" href="{% static 'styles/navbar.css' %}">
     <link rel="stylesheet" href="{% static 'styles/tables.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/collapsible.css' %}">
     <title>WatchStock - {% block title %}{% endblock %}</title>
 </head>
 <body>
@@ -22,6 +23,10 @@
     {% endif %}
     
     <main class="container flex-row">
+        {% if user.is_authenticated %}
+        {% include 'components/sidebar.html' %}
+        {% endif %}
+
         <div class="container pi-2">
             {% block content %}
             {% endblock %}

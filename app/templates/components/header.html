@@ -1,6 +1,6 @@
 {% load static %}
 <header>
-    <nav class="navbar bg-body-tertiary border-bottom">
+    <nav class="navbar bg-body-tertiary border-bottom pi-2">
         <a href="{% url 'dashboard' %}">
             {% include 'components/title.html' %}
         </a>
@@ -14,7 +14,7 @@
                 <li class="nav-item">
                     <form action="{% url 'logout' %}" method="post" class="container">
                         {% csrf_token %}
-                        <button type="submit" class="nav-button">Sair</button>
+                        <button type="submit" class="btn nav-button">Sair</button>
                     </form>
                 </li>
             </ul>

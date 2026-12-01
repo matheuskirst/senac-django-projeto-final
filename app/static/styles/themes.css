@@ -5,7 +5,7 @@
     color-scheme: light;
 
     --body-bg: #ffffff;
-    --body-bg-secondary: #f7f7f7;
+    --body-bg-secondary: #eeeeee;
     --body-bg-tertiary: #ffffff;
 
     --selected-url-color: #00c3ff;
@@ -36,6 +36,7 @@
     color-scheme: dark;
 
     --body-bg: #181717;
+    --body-bg-secondary: #0f0f0f;
     --body-bg-tertiary: #000000;
     --text-color: #ffffff;
     
