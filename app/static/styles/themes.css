@@ -4,11 +4,11 @@
 :root {
     color-scheme: light;
 
-    --body-bg: #ffffff;
-    --body-bg-secondary: #eeeeee;
+    --body-bg: #eeeeee;
+    --body-bg-secondary: #ffffff;
     --body-bg-tertiary: #ffffff;
 
-    --selected-url-color: #00c3ff;
+    --selected-url-color: #868686;
 
     --text-color: #000000;
     --border-color: #434242;
@@ -20,7 +20,7 @@
     --button-outline-primary-bg: var(--button-primary-bg);
     --button-outline-primary-bg-hover: var(--button-primary-bg-hover);
 
-    --input-background-color: #ffffff;
+    --input-background-color: var(--body-bg);
     --input-outline-color: #1056a7;
 
     --table-border: #6b6b6b;
@@ -29,6 +29,8 @@
     --table-row-bg: #fcfcfc;
     --table-nth-row-bg: #f1f1f1;
     --table-row-text: #000000;
+
+    --open-collapsible-color: #f0f0f0;
 }
 
 /* dark theme */
@@ -47,4 +49,6 @@
     --table-row-bg: #181717;
     --table-nth-row-bg: #000000;
     --table-row-text: #f1f1f1;
+
+    --open-collapsible-color: #161616;
 }

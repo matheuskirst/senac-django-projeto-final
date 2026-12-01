@@ -7,7 +7,6 @@
     display: table;
     table-layout: auto;
     border-collapse: collapse;
-    width: 100%;
 }
 
 .table-header-row {

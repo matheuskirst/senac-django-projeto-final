@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-{{ facility.name }} - Inventário
+Inventário
 {% endblock %}
 
 {% block content %}
@@ -45,7 +45,8 @@
                         <tr class="table-header-row">
                             <th class="table-header-cell">Nome</th>
                             <th class="table-header-cell">Quantidade</th>
-                            <th class="table-header-cell">Localização</th>
+                            <th class="table-header-cell">Categoria</th>
+                            <th class="table-header-cell">Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -53,7 +54,13 @@
                         <tr class="table-row">
                             <td class="table-cell">{{ item.product.name }}</td>
                             <td class="table-cell">{{ item.quantity }}</td>
-                            <td class="table-cell">{{ item.location }}</td>
+                            <td class="table-cell">{{ item.product.category.name }}</td>
+                            <td class="table-cell">
+                                <div class="d-flex gap-3">
+                                    <a href="" class="btn btn-outline-primary">Editar</a>
+                                    <button class="btn btn-danger">Remover</button>
+                                </div>
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>

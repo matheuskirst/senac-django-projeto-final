@@ -41,5 +41,4 @@
 
 .selected-url {
     color: var(--selected-url-color);
-    border-bottom: 1px solid var(--selected-url-color);
 }

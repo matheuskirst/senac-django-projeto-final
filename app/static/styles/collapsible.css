@@ -5,6 +5,8 @@
     margin-left: auto;
     margin-right: auto;
     font-size: large;
+    border-radius: 6px;
+    min-width: 200px;
 }
 
 .collapsible-title {
@@ -16,6 +18,7 @@
     padding: 8px;
     background-color: transparent;
     user-select: none;
+    border-radius: 6px;
 
     span {
         font-weight: 600;
@@ -31,17 +34,26 @@
     svg {
         transform: rotate(180deg);
     }
+    
+    .collapsible-title {
+        background-color: var(--open-collapsible-color);
+    }
 }
 
 .collapsible-content {
     display: flex;
-    padding-left: 20px;
-    gap: 8px;
+    margin-top: 10px;
+    margin-left: 12px;
+    padding-left: 8px;
+    gap: 12px;
     flex-direction: column;
     background-color: transparent;
     font-size: medium;
+    border-left: 2px solid var(--open-collapsible-color);
+}
 
-    ::before {
-        content: "> ";
-    }
+.selected-collapsible-option {
+    padding: 1px;
+    border-radius: 6px;
+    background-color: var(--open-collapsible-color);
 }

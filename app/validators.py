@@ -6,9 +6,9 @@ from django.utils.translation import gettext_lazy as _
 def validate_date_of_birth(date_of_birth: date):
     today = date.today()
 
-    max_age = 110
+    min_age = 18
 
-    limit_date = date(day=today.day, month=today.month, year=today.year - max_age)
+    limit_date = date(day=today.day, month=today.month, year=today.year - min_age)
 
     if date_of_birth > today:
         raise ValidationError(
@@ -16,8 +16,8 @@ def validate_date_of_birth(date_of_birth: date):
             params={"date_of_birth": date_of_birth}
         )
 
-    if date_of_birth < limit_date:
+    if date_of_birth > limit_date:
         raise ValidationError(
-            _(f"A data limite mínima é de {max_age} anos atrás ({limit_date.strftime('%d/%m/%Y')})"),
+            _(f"A idade mínima é de {min_age} anos."),
             params={"date_of_birth": date_of_birth}
         )

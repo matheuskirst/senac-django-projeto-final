@@ -37,7 +37,7 @@ class InventoryList(PermissionRequiredMixin, ListView):
 
         last_search = {
             "search_field": search_query ,
-            "category": selected_category
+            "categories": selected_category
         }
 
         categories = ProductCategory.objects.all()

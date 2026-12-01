@@ -33,7 +33,7 @@ O comando [`start_db`](app/management/commands/start_db.py) é um script customi
 
 - Roda `py manage.py migrate` para aplicar as migrations e gerar o arquivo `db.sqlite3`;
 - Cria os grupos `ADMINISTRATOR`, `MANAGER` e `OPERATOR`, aplicando suas permissões;
-- Cria as categorias dos produtos;
+- Cria produtos, categorias e a quantidade em estoque;
 - Cria um super usuário para testes;
 - Insere usuários no banco e os adiciona aos grupos.
 
