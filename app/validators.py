@@ -21,3 +21,10 @@ def validate_date_of_birth(date_of_birth: date):
             _(f"A idade mínima é de {min_age} anos."),
             params={"date_of_birth": date_of_birth}
         )
+
+def validate_cpf(cpf: str):
+    if not cpf.isnumeric():
+        raise ValidationError(
+            _("O cpf deve ser composto inteiramente por números."),
+            params={"cpf": cpf}
+        )
