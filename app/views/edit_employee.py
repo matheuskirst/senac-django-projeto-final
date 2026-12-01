@@ -22,9 +22,10 @@ class EditEmployee(PermissionRequiredMixin, UpdateView):
         employee: EmployeeProfile = form.instance
 
         form.save()
-        
+
         employee.user.groups.clear()
-        employee.user.groups.add(*new_roles)
+        if new_roles:
+            employee.user.groups.add(*new_roles)
 
         return HttpResponseRedirect(self.get_success_url())
 

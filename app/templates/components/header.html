@@ -1,16 +1,11 @@
 {% load static %}
 <header>
-    <nav class="navbar bg-body-tertiary border-bottom pi-2">
+    <nav class="navbar justify-content-space-between bg-body-tertiary border-bottom pi-2">
         <a href="{% url 'dashboard' %}">
             {% include 'components/title.html' %}
         </a>
         <div>
             <ul class="navbar-nav">
-                {% if perms.app.can_view_employeeprofile %}
-                <li class="nav-item">
-                    <a href="{% url 'personnel' %}" class="nav-link">Funcionários</a>
-                </li>
-                {% endif %}
                 <li class="nav-item">
                     <form action="{% url 'logout' %}" method="post" class="container">
                         {% csrf_token %}

@@ -2,8 +2,18 @@
 <html lang="pt-BR" data-theme="light">
 <head>
     {% load static %}
-    <script type="module" src="{% static 'js/loadTheme.js' %}"></script>
-    
+    <script>
+        let currentTheme = localStorage.getItem("theme");
+
+        if (!currentTheme) {
+        currentTheme = "light";
+        localStorage.setItem("theme", currentTheme);
+        }
+
+        let html = document.querySelector("html");
+        html.setAttribute("data-theme", currentTheme);
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -15,7 +25,7 @@
     <link rel="stylesheet" href="{% static 'styles/navbar.css' %}">
     <link rel="stylesheet" href="{% static 'styles/tables.css' %}">
     <link rel="stylesheet" href="{% static 'styles/collapsible.css' %}">
-    <title>WatchStock - {% block title %}{% endblock %}</title>
+    <title>{% block title %}{% endblock %}</title>
 </head>
 <body>
     {% if user.is_authenticated %}

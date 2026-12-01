@@ -35,7 +35,7 @@
     display: table-cell;
     color: var(--table-row-text);
     padding-inline: 10px;
-    padding-block: 12px;
+    padding-block: 8px;
     border: 1px solid var(--table-border);
     background-color: transparent;
 }

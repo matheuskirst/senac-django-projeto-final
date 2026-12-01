@@ -1,12 +1,10 @@
 .collapsible {
+    display: flex;
+    flex-direction: column;
     background-color: var(--body-bg-primary);
     margin-left: auto;
     margin-right: auto;
     font-size: large;
-    
-    &:hover {
-        background-color: #eee;
-    }
 }
 
 .collapsible-title {
@@ -17,19 +15,33 @@
     cursor: pointer;
     padding: 8px;
     background-color: transparent;
-    
+    user-select: none;
+
     span {
         font-weight: 600;
         background-color: transparent;
     }
-
+    
     svg {
         background-color: transparent;
     }
 }
 
+.collapsible[open] {
+    svg {
+        transform: rotate(180deg);
+    }
+}
+
 .collapsible-content {
     display: flex;
-    justify-content: center;
+    padding-left: 20px;
+    gap: 8px;
+    flex-direction: column;
     background-color: transparent;
+    font-size: medium;
+
+    ::before {
+        content: "> ";
+    }
 }

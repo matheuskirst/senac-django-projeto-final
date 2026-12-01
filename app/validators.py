@@ -18,6 +18,6 @@ def validate_date_of_birth(date_of_birth: date):
 
     if date_of_birth < limit_date:
         raise ValidationError(
-            _(f"A data limite é de {max_age} anos atrás ({limit_date.strftime('%d/%m/%Y')})"),
+            _(f"A data limite mínima é de {max_age} anos atrás ({limit_date.strftime('%d/%m/%Y')})"),
             params={"date_of_birth": date_of_birth}
         )

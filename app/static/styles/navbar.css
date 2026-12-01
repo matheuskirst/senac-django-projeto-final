@@ -2,10 +2,10 @@
     display: flex;
     flex: 1;
     overflow-y: auto;
-    justify-content: space-between;
     position: sticky;
     top: 0;
     align-items: center;
+    background-color: transparent;
 }
 
 .navbar-nav {

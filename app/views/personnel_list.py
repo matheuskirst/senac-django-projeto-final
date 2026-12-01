@@ -5,8 +5,8 @@ from django.contrib.auth.models import Group
 
 from ..models import EmployeeProfile
 
-class Personnel(PermissionRequiredMixin, ListView):
-    permission_required = ["app.add_warehouse"]
+class PersonnelList(PermissionRequiredMixin, ListView):
+    permission_required = ["app.view_employeeprofile"]
 
     template_name = "pages/administrator/personnel.html"
     model = EmployeeProfile
@@ -40,7 +40,6 @@ class Personnel(PermissionRequiredMixin, ListView):
             "search_field": search_query ,
             "role": selected_roles
         }
-
 
         roles = Group.objects.all()
         context["roles"] = roles
