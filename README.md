@@ -36,3 +36,6 @@ O comando [`start_db`](app/management/commands/start_db.py) é um script customi
 - Cria as categorias dos produtos;
 - Cria um super usuário para testes;
 - Insere usuários no banco e os adiciona aos grupos;
+
+>[!WARNING]
+>As credenciais do super usuário gerado pelo `start_db` devem ser definidas em um arquivo `.env`. Use `.env.example` como base.
