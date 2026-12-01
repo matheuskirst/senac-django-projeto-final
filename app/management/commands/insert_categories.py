@@ -3,7 +3,7 @@ from django.core.management import BaseCommand
 from ...models import ProductCategory
 
 class Command(BaseCommand):
-    help = "Populate the database with employees"
+    help = "Populate the database with product categories"
 
     def handle(self, *args, **options):
         categories = (

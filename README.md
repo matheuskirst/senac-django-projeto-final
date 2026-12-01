@@ -1,29 +1,38 @@
-# Projeto Final Django
-Projeto final a ser desenvolvido usando o framework Django do Python.
+# Sistema de Controle de Estoque
+Projeto final de desenvolvimento web com Django, no curso de TI do SENAC.  
+[Descrição geral do projeto](DESCRIPTION.md)
 
-## Objetivo
-Desenvolver um projeto Django com o intuito de apresentar uma solução para um problema a ser definido pelo grupo, mas que deve conter alguns requisitos mínimos para ser entregue.
+## Setup
+Crie um ambiente virtual python no root do projeto:
+```python
+py -m venv venv
+```
 
-## Problema
-O grupo deve pensar e buscar um problema para ser solucionado com o projeto Django. 
-Exemplos: 
-- Uma empresa está com problemas para gerenciar os chamados abertos pelos colaboradores com a equipe de suporte de TI. (Sistema de Gerenciamento de Chamados)
-- Uma loja não possui um controle eficiente dos produtos disponíveis, enfrentando problemas com falta de mercadorias e produtos parados no estoque. (Sistema de Controle de Estoque)
-- Os colaboradores precisam solicitar materiais de escritório, mas a empresa não possui um processo organizado para registrar e acompanhar os pedidos. (Sistema de Solicitação de Materiais)
-- Uma equipe tem dificuldades para organizar as atividades, definir responsáveis, acompanhar prazos e identificar tarefas atrasadas. (Sistema de Gerenciamento de Tarefas)
-- Uma barbearia recebe agendamentos por WhatsApp e enfrenta problemas com horários duplicados, cancelamentos e organização dos profissionais. (Sistema de Agendamento de Barbearia)
+Inicie o ambiente virtual:
+```bash
+venv/Scripts/activate
+```
 
+Instale os pacotes do projeto:
+```python
+pip install -r requirements.txt
+```
 
-## Requisitos funcionais mínimos para entrega de uma solução
-- Deve haver 2 tipos de usuários no sistema (Usuário e administrador)
-- Deve ser possível cadastrar novos usuários e fazer login usando um nome de usuário (cpf, email) e senha. Usar funcionalidade de autenticação e grupo de usuário do próprio django.
-- Deve haver validações dos campos ao cadastrar e alterar registros.
-- Deve haver NO MÍNIMO 5 telas no sistema. Pode haver mais.
-- Deve haver um header no site. Pode haver um footer.
-- CRUD - O projeto deve contem as 4 operações básicas de um sistema (Criar, ler atualizar e excluir registros)
-- O sistema deve resolver algum problema. Além das 4 operações do CRUD, deve haver mais alguma funcionalidade que agregue valor ao projeto.
+## Iniciando o servidor
+Para iniciar o servidor, use o comando:
+```python
+py manage.py runserver
+```
 
+Para criar um banco pré-populado, use o comando:
+```python
+py manage.py start_db
+```
 
-## Requisitos não funcionais para entrega da solução
-- O site deve ser intuitivo para o usuário navegar e executar ações. (Layout bem estruturado e amigável. Cores nos elementos que condizem com o layout ou a ação que o elemento vai executar).
-- Pode usar CSS puro ou Bootstrap.
+O comando [`start_db`](app/management/commands/start_db.py) é um script customizado que chama outros comandos definidos em [`app/management/commands`](app/management/commands/), realizando as seguintes ações:  
+
+- Roda `py manage.py migrate` para aplicar as migrations e gerar o arquivo `db.sqlite3`;
+- Cria os grupos `ADMINISTRATOR`, `MANAGER` e `OPERATOR`, aplicando suas permissões;
+- Cria as categorias dos produtos;
+- Cria um super usuário para testes;
+- Insere usuários no banco e os adiciona aos grupos;
