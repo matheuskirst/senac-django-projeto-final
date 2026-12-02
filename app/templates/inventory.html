@@ -17,6 +17,7 @@ Inventário
                         <label for="search" class="form-label">Nome do Produto</label>
                         <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}">
                     </div>
+                    
                     <div class="d-flex flex-column">
                         <label for="category" class="form-label">Categoria</label>
                         <select name="category" id="category" class="form-control w-1">
@@ -28,6 +29,19 @@ Inventário
                             {% endif %}
                         </select>
                     </div>
+
+                    <div class="d-flex flex-column">
+                        <label for="status" class="form-label">Status</label>
+                        <select name="status" id="status" class="form-control w-1">
+                            <option value="all" selected>Todos</option>
+                            {% if StockLevelStatus %}
+                            {% for value, label in StockLevelStatus.choices %}
+                            <option value="{{ value }}" {% if search.status|slugify == value|slugify %} selected {% endif %}>{{ label }}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+
                     <div class="d-flex align-items-end">
                         <button type="submit" class="btn btn-primary w-05">Buscar</button>
                     </div>
@@ -43,29 +57,38 @@ Inventário
                 <table class="table">
                     <thead>
                         <tr class="table-header-row">
-                            <th class="table-header-cell">Nome</th>
+                            <th class="table-header-cell">Nome do Produto</th>
                             <th class="table-header-cell">Quantidade</th>
+                            <th class="table-header-cell">Limite Mínimo</th>
+                            <th class="table-header-cell">Status</th>
                             <th class="table-header-cell">Categoria</th>
+                            {% if perms.app.change_stocklevel %}
                             <th class="table-header-cell">Ações</th>
+                            {% endif %}
                         </tr>
                     </thead>
                     <tbody>
                         {% for item in inventory %}
-                        <tr class="table-row">
+                        <tr class="table-row {% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}{% endif %}">
                             <td class="table-cell">{{ item.product.name }}</td>
                             <td class="table-cell">{{ item.quantity }}</td>
-                            <td class="table-cell">{{ item.product.category.name }}</td>
+                            <td class="table-cell">{{ item.reorder_point }}</td>
+                            <td class="table-cell">{{ item.stock_status_label }}</td>
+                            <td class="table-cell">{{ item.product.category.name }}</td>                            
+                            {% if perms.app.change_stocklevel %}
                             <td class="table-cell">
                                 <div class="d-flex gap-3">
-                                    <a href="" class="btn btn-outline-primary">Editar</a>
+                                    <a href="" class="btn btn-outline-{% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}primary{% endif %}">Reabastecer</a>
+                                    <a href="./{{ item.pk }}" class="btn btn-outline-primary">Editar</a>
                                 </div>
                             </td>
+                            {% endif %}
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
                 {% else %}
-                <h1>Nenhum produto registrado.</h1>
+                <h1>Nenhum produto encontrado.</h1>
                 {% endif %}
             </div>
         </div>

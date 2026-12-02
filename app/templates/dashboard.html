@@ -7,6 +7,10 @@ WatchStock
 
 {% block content %}
 <div class="container">
-    <h1>Bem vindo(a), {{ user.employee_profile|default:user.get_username }}!</h1>
+    <div class="d-flex flex-column">
+        <h1 class="title">Bem vindo(a), {{ user.employee_profile|default:user.get_username }}!</h1>
+        <p>Usuário: {{ user.get_username }}</p>
+        <p class="m-0">Cargos: {% for group in user.groups.all.all %}{{ group.name }}{% if not forloop.last %},{% endif %}{% endfor %}</p>
+    </div>
 </div>
 {% endblock %}

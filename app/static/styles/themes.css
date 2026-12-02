@@ -10,6 +10,10 @@
 
     --selected-url-color: #868686;
 
+    --primary-color: #0b7dff;;
+    --warning-color: #e3bd16;
+    --danger-color: #e31616;
+
     --text-color: #000000;
     --border-color: #434242;
     
@@ -50,5 +54,5 @@
     --table-nth-row-bg: #000000;
     --table-row-text: #f1f1f1;
 
-    --open-collapsible-color: #161616;
+    --open-collapsible-color: #1b1b1b;
 }

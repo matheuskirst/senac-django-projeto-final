@@ -60,7 +60,7 @@ Funcionários
                             <td class="table-cell">
                                 {% if employee.user.groups.all|length > 0 %}
                                 {% for role in employee.user.groups.all %}
-                                {{ role.name }}
+                                {{ role.name }}{% if forloop.revcounter == 2 %} e {% elif not forloop.last %}, {% endif %}
                                 {% endfor %}
                                 {% else %}
                                 Nenhum

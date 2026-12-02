@@ -5,7 +5,7 @@ from django.contrib.auth.models import Group
 
 from ..models import EmployeeProfile
 
-class PersonnelList(PermissionRequiredMixin, ListView):
+class ListPersonnel(PermissionRequiredMixin, ListView):
     permission_required = ["app.view_employeeprofile"]
 
     template_name = "personnel.html"

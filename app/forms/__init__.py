@@ -1,5 +1,5 @@
 from .app_authentication_form import AppAuthenticationForm
-from .register_employee_form import RegisterEmployeeForm
 from .edit_employee_form import EditEmployeeForm
+from .register_employee_form import RegisterEmployeeForm
 from .register_product_form import RegisterProductForm
 from .new_resupply_order_form import NewResupplyOrderForm

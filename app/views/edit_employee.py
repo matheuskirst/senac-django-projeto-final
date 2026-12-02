@@ -3,6 +3,7 @@ from django.contrib.auth.models import Group
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.views.generic import UpdateView
+from django.db import transaction
 
 from ..forms import EditEmployeeForm
 from ..models import EmployeeProfile
@@ -18,14 +19,15 @@ class EditEmployee(PermissionRequiredMixin, UpdateView):
     success_url = reverse_lazy('personnel')
 
     def form_valid(self, form: EditEmployeeForm):
-        new_roles = form.cleaned_data["roles"]
-        employee: EmployeeProfile = form.instance
+        with transaction.atomic():
+            new_roles = form.cleaned_data["roles"]
+            employee: EmployeeProfile = form.save(commit=False)
 
-        form.save()
+            employee.user.groups.clear()
+            if new_roles:
+                employee.user.groups.add(*new_roles)
 
-        employee.user.groups.clear()
-        if new_roles:
-            employee.user.groups.add(*new_roles)
+            employee.save()
 
         return HttpResponseRedirect(self.get_success_url())
 

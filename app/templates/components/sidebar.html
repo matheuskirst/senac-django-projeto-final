@@ -28,8 +28,17 @@
             </summary>
             <div class="collapsible-content">
                 <a href="{% url 'inventory' %}" class="nav-link">Ver Inventário</a>
+
                 {% if perms.app.add_product %}
-                <a href="{% url 'register-product' %}" class="nav-link">Adicionar Produto</a>
+                <a href="{% url 'register-product' %}" class="nav-link">Registrar novo produto</a>
+                {% endif %}
+
+                {% if perms.app.view_product and perms.app.change_product %}
+                <a href="{% url 'products' %}" class="nav-link">Produtos registrados</a>
+                {% endif %}
+
+                {% if perms.app.view_stockmovement %}
+                <a href="{% url 'inventory-history' %}" class="nav-link">Histórico</a>
                 {% endif %}
             </div>
         </details>

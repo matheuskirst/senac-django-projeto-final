@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Histórico de Movimento
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+    <h1>Histórico de Movimento</h1>
+
+    <div>
+        <div class="d-flex flex-column">
+            <div class="d-flex table-topbar">
+                <form action="" method="get" class="container justify-content-end gap-3">
+                    <div class="d-flex flex-column">
+                        <label for="search" class="form-label">Descrição</label>
+                        <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}">
+                    </div>
+                    <div class="d-flex flex-column">
+                        <label for="category" class="form-label">Tipo</label>
+                        <select name="category" id="category" class="form-control">
+                            <option value="all" selected>Todos</option>
+                            {% if MovementType %}
+                            {% for value, label in MovementType.choices %}
+                            <option value="{{ value }}" {% if search.movement_type|slugify == value|slugify %} selected {% endif %}>{{ label }}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-05">Buscar</button>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <a href="{% url 'inventory-history' %}" class="btn btn-outline-primary w-05">Limpar</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="d-flex flex-column justify-content-center">
+                <h3>Recordes: {{ history|length }}</h3>
+                {% if history %}
+                <table class="table">
+                    <thead>
+                        <tr class="table-header-row">
+                            <th class="table-header-cell">Produto</th>
+                            <th class="table-header-cell">Tipo de Movimento</th>
+                            <th class="table-header-cell">Quantidade</th>
+                            <th class="table-header-cell">Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in history %}
+                        <tr class="table-row">
+                            <td class="table-cell">{{ record.product.name }}</td>
+                            <td class="table-cell">{{ record.get_movement_type_display }}</td>
+                            <td class="table-cell">{{ record.quantity }}</td>
+                            <td class="table-cell {% if not record.description %}text-center{% endif %}">{{ record.description|default_if_none:"---" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <h1>Nenhum recorde registrado.</h1>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

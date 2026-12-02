@@ -16,10 +16,10 @@
     border-radius: 4px;
     
     background-color: var(--input-background-color);
-}
 
-.form-control:focus {
-    outline-width: 1px;
-    outline-color: var(--input-outline-color);
-    outline-offset: 0;
+    &:focus {
+        outline-width: 1px;
+        outline-color: var(--input-outline-color);
+        outline-offset: 0;
+    }
 }

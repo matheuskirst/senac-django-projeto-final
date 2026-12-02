@@ -1,6 +1,7 @@
 from django.core.management import BaseCommand
 from django.db import transaction
 
+from ...enums import StockLevelStatus
 from ...models import Product, ProductCategory, StockLevel
 
 class Command(BaseCommand):
@@ -99,7 +100,8 @@ class Command(BaseCommand):
                 stock_levels.append(
                     StockLevel(
                         product=product,
-                        quantity=25,  # Initial stock
+                        quantity=25,
+                        reorder_point=10
                     )
                 )
 

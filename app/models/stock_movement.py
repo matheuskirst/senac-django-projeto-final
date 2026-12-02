@@ -5,7 +5,10 @@ from ..enums import MovementType
 
 class StockMovement(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="movements")
-    movement_type = models.CharField(choices=MovementType.choices)
+    movement_type = models.IntegerField(
+        choices=MovementType.choices,
+        default=MovementType.RECEIVED_FROM_SUPPLIER
+    )
     quantity = models.PositiveIntegerField(default=0)
 
     description = models.CharField(
