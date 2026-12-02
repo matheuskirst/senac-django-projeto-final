@@ -2,7 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.core.validators import MinLengthValidator
 
-from ..validators import validate_date_of_birth
+from ..validators import validate_date_of_birth, validate_cpf
 
 class EmployeeProfile(models.Model):
     first_name = models.CharField(
@@ -21,6 +21,7 @@ class EmployeeProfile(models.Model):
         max_length=11,
         validators=[
             MinLengthValidator(11, "O campo deve conter 11 caracteres."),
+            validate_cpf,
         ],
         unique=True,
         error_messages={'unique': 'Este CPF já está cadastrado.'}

@@ -13,6 +13,7 @@ class Command(BaseCommand):
             Group.objects.get_or_create(name=OPERATOR_GROUP)
             self.add_admin_permissions()
             self.add_manager_permissions()
+            self.add_operator_permissions()
         except Exception as e:
             print(f'Database error: {e}')
 
@@ -37,6 +38,22 @@ class Command(BaseCommand):
             stock_perm = ['view_stocklevel', 'add_stocklevel', 'change_stocklevel', 'delete_stocklevel']
             orders_perm = ['add_resupplyorder', 'view_resupplyorder', 'change_resupplyorder', 'delete_resupplyorder']
             ordersitem_perm = ['add_resupplyorderitem', 'view_resupplyorderitem', 'change_resupplyorderitem', 'delete_resupplyorderitem']
+
+            codenames = product_perm + stock_perm + orders_perm + ordersitem_perm
+
+            permissions = Permission.objects.filter(content_type__app_label='app', codename__in=codenames)
+            for permission in permissions.all():
+                group.permissions.add(permission)
+        except Exception as e:
+            print(f'Database error: {e}')
+
+    def add_operator_permissions(self):
+        try:
+            group = Group.objects.get(name=OPERATOR_GROUP)
+            product_perm = ['view_product']
+            stock_perm = ['view_stocklevel']
+            orders_perm = ['view_resupplyorder']
+            ordersitem_perm = ['view_resupplyorderitem']
 
             codenames = product_perm + stock_perm + orders_perm + ordersitem_perm
 

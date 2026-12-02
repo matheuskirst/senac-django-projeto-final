@@ -10,6 +10,7 @@ from .views import (
     RegisterSupplier,
     PersonnelList,
     InventoryList,
+    NewResupplyOrder,
 )
 
 urlpatterns = [
@@ -25,9 +26,16 @@ urlpatterns = [
     path("personnel/", PersonnelList.as_view(), name="personnel"),
     path("personnel/register/", RegisterEmployee.as_view(), name="register-employee"),
     path("personnel/<int:id>/", EditEmployee.as_view(), name="edit-employee"),
+    
+    path("suppliers/register/", RegisterSupplier.as_view(), name="register-supplier"),
 
     path("inventory/", InventoryList.as_view(), name="inventory"),
     path("inventory/register/", RegisterProduct.as_view(), name="register-product"),
+    path("inventory/<int:id>/", RegisterProduct.as_view(), name="edit-product"),
 
-    path("suppliers/register/", RegisterSupplier.as_view(), name="register-supplier"),
+    # path("orders/resupply", "", name="resupply-orders"),
+    path("orders/resupply/new", NewResupplyOrder.as_view(), name="request-resupply"),
+
+    # path("shipments", "", name="shipments"),
+    # path("shipment/checkin", "", name="check-shipment"),
 ]

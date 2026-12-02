@@ -4,12 +4,9 @@ load_dotenv()
 
 from django.core.management import BaseCommand
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Group
-
-from app.groups import ADMINISTRATOR_GROUP
 
 class Command(BaseCommand):
-    help = "Create a superuser and add it to the 'Admin' employee group. Use ADMIN_USERNAME and ADMIN_PASSWORD in your .env"
+    help = "Create a superuser admin to test the application. Use ADMIN_USERNAME and ADMIN_PASSWORD in your .env"
 
     def handle(self, *args, **options):
         ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
@@ -21,17 +18,8 @@ class Command(BaseCommand):
         print("Found project user model")
 
         try:
-            superuser = User.objects.get(username=ADMIN_USERNAME)
+            User.objects.get(username=ADMIN_USERNAME)
             print("Superuser already exists")
         except:
             print("Creating superuser")
-            superuser = User.objects.create_superuser(username=ADMIN_USERNAME, password=ADMIN_PASSWORD)
-
-            try:
-                admin_group = Group.objects.get(name=ADMINISTRATOR_GROUP)
-                print(f"Found group '{ADMINISTRATOR_GROUP}'")
-
-                superuser.groups.add(admin_group)
-                print(f"Added superuser to group '{ADMINISTRATOR_GROUP}'")
-            except Exception as e:
-                print(f'Database error: {e}')
+            User.objects.create_superuser(username=ADMIN_USERNAME, password=ADMIN_PASSWORD)

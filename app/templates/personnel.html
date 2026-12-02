@@ -42,7 +42,7 @@ Funcionários
 
             <div class="d-flex flex-column justify-content-center">
                 <h3>Funcionários: {{ personnel|length }}</h3>
-                {% if personnel and personnel|length > 0 %}
+                {% if personnel %}
                 <table class="table">
                     <thead>
                         <tr class="table-header-row">
@@ -53,7 +53,6 @@ Funcionários
                         </tr>
                     </thead>
                     <tbody>
-                        {% if personnel %}
                         {% for employee in personnel %}
                         <tr class="table-row">
                             <td class="table-cell">{{ employee.first_name }} {{ employee.last_name}}</td>
@@ -75,7 +74,6 @@ Funcionários
                             </td>
                         </tr>
                         {% endfor %}
-                        {% endif %}
                     </tbody>
                 </table>
                 {% else %}

@@ -261,11 +261,11 @@
     overflow-y: scroll;
 }
 
-.title {
+.logo-title {
     background-color: transparent;
 }
 
-.title span {
+.logo-title span {
     color: var(--button-primary-bg);
     background-color: transparent;
 }
@@ -273,4 +273,20 @@
 .textarea-1 {
     width: 100%;
     resize: none;
+}
+
+.profile-img {
+    width: 100px;
+    height: 100px;
+    clip-path: circle();
+}
+
+.title {
+    background-color: transparent;
+    margin: 0;
+}
+
+.sub-title {
+    background-color: transparent;
+    margin: 0;
 }

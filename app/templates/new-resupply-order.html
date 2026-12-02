@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Reabastecimento
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+    <h1>Realizar Pedido de Reabastecimento</h1>
+
+    <div>
+        <label for="suppliers" class="form-label">Fornecedor</label>
+        <select name="suppliers" id="suppliers" class="form-control">
+            <option value="" selected hidden>-- Selecione --</option>
+
+            {% if suppliers %}
+            {% for supplier in suppliers %}
+            <option value="supplier.pk">{{ supplier.company_name }}</option>
+            {% endfor %}
+            {% endif %}
+        </select>
+    </div>
+</div>
+{% endblock %}

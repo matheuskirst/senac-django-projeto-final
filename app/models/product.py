@@ -15,7 +15,8 @@ class Product(models.Model):
         validators=[
             MinLengthValidator(1, "O campo deve conter pelo menos 1 caractere."),
         ],
-        null=True
+        null=True,
+        blank=True
     )
 
     category = models.ForeignKey(ProductCategory, null=True, on_delete=models.SET_NULL)

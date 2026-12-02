@@ -8,7 +8,7 @@ from ..models import EmployeeProfile
 class PersonnelList(PermissionRequiredMixin, ListView):
     permission_required = ["app.view_employeeprofile"]
 
-    template_name = "pages/administrator/personnel.html"
+    template_name = "personnel.html"
     model = EmployeeProfile
     context_object_name = "personnel"
 

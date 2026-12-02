@@ -10,7 +10,7 @@ from ..models import EmployeeProfile
 class EditEmployee(PermissionRequiredMixin, UpdateView):
     permission_required = ["app.view_employeeprofile", "app.change_employeeprofile"]
 
-    template_name = "pages/administrator/edit-employee.html"
+    template_name = "edit-employee.html"
     model = EmployeeProfile
     form_class = EditEmployeeForm
     pk_url_kwarg = 'id'

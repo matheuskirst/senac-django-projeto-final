@@ -17,7 +17,7 @@
             </div>
         </details>
         {% endif %}
-        
+
         {% if perms.app.view_stocklevel %}
         <details class="collapsible w-1" open>
             <summary class="collapsible-title">
@@ -45,9 +45,9 @@
             </summary>
             <div class="collapsible-content">
                 {% if perms.app.add_resupplyorder %}
-                <a href="" class="nav-link">Emitir Pedido de Reabastecimento</a>
+                <a href="{% url 'request-resupply' %}" class="nav-link">Emitir Pedido de Reabastecimento</a>
                 {% endif %}
-                <a href="" class="nav-link">Realizar Conferência</a>
+                <a href="" class="nav-link">Iniciar Conferência de Reabastecimento</a>
             </div>
         </details>
         {% endif %}

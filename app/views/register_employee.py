@@ -12,7 +12,7 @@ from ..models import EmployeeProfile
 class RegisterEmployee(PermissionRequiredMixin, FormView):
     permission_required = ["app.add_employeeprofile"]
 
-    template_name = "pages/administrator/register-employee.html"
+    template_name = "register-employee.html"
     form_class = RegisterEmployeeForm
     success_url = reverse_lazy('personnel')
 
