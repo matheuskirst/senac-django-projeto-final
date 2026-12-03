@@ -22,8 +22,7 @@ class EditStock(PermissionRequiredMixin, UpdateView):
         if form.has_changed():
             with transaction.atomic():
                 new_stock_level: StockLevel = form.save()
-                old_stock: StockLevel = self.get_object()
-                old_quantity = old_stock.quantity
+                old_quantity = form.initial.get('quantity')
                 new_quantity = form.cleaned_data.get('quantity')
 
                 quantity_difference = new_quantity - old_quantity

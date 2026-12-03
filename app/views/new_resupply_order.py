@@ -3,7 +3,7 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 
 from ..forms import NewResupplyOrderForm
-from ..models import ResupplyOrder, ResupplyOrderItem, Supplier
+from ..models import ResupplyOrder, ResupplyOrderItem, Product
 
 class NewResupplyOrder(PermissionRequiredMixin, FormView):
     permission_required = ["app.add_resupplyorder"]
@@ -15,8 +15,6 @@ class NewResupplyOrder(PermissionRequiredMixin, FormView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        suppliers = Supplier.objects.all()
-
-        context["suppliers"] = suppliers
+        context["product"] = Product.objects.first()
 
         return context

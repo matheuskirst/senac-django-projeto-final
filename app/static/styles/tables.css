@@ -4,31 +4,44 @@
 }
 
 .table {
+    width: 100%;
     display: table;
     table-layout: auto;
     border-collapse: collapse;
 }
 
-.table-header-row {
+.table-bg {
     background-color: var(--table-header-bg);
-    position: sticky;
-    top: 0;
-    box-shadow: inset 0 -1px 0 #ddd;
 }
 
-.table-header-cell {
+.table-sticky {
+    position: sticky;
+    top: 0;
+}
+
+.table-zebra:nth-child(even) {
+    background-color: var(--table-nth-row-bg);
+}
+
+.table thead tr {
+    box-shadow: inset 0 -1px 0 var(--text-color);
+}
+
+.table thead tr th {
+    padding: 8px;
     color: var(--table-header-text);
-    padding-inline: 10px;
-    padding-block: 15px;
     background-color: transparent;
 }
 
-.table-row {
+.table tbody tr {
     color: var(--table-row-text);
     background-color: var(--table-row-bg);
-    
-    &:nth-child(even) {
-        background-color: var(--table-nth-row-bg);
+
+    &.warning,
+    &.danger {
+        .table-cell {
+            font-weight: 500;
+        }
     }
 
     &.warning {
@@ -46,12 +59,10 @@
     }
 }
 
-.table-cell {
+.table tbody tr td {
     display: table-cell;
     border-bottom: 1px solid var(--table-border);
-    padding-inline: 10px;
-    padding-block: 8px;
     background-color: transparent;
     overflow-wrap: break-word;
-    max-width: 250px;
+    padding: 8px;
 }

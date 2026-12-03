@@ -6,6 +6,7 @@ from .product import Product
 
 class StockLevel(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="stock_levels")
+    sku = models.CharField(max_length=40, unique=True)
     quantity = models.PositiveIntegerField(default=0)
     reorder_point = models.PositiveIntegerField(default=0)
 

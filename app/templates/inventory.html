@@ -14,8 +14,8 @@ Inventário
             <div class="d-flex table-topbar">
                 <form action="" method="get" class="container justify-content-end gap-3">
                     <div class="d-flex flex-column">
-                        <label for="search" class="form-label">Nome do Produto</label>
-                        <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}">
+                        <label for="search" class="form-label">Pesquisar</label>
+                        <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}" placeholder="Nome ou SKU...">
                     </div>
                     
                     <div class="d-flex flex-column">
@@ -50,31 +50,33 @@ Inventário
                     </div>
                 </form>
             </div>
-
+            
             <div class="d-flex flex-column justify-content-center">
                 <h3>Itens: {{ inventory|length }}</h3>
                 {% if inventory %}
                 <table class="table">
                     <thead>
-                        <tr class="table-header-row">
-                            <th class="table-header-cell">Nome do Produto</th>
-                            <th class="table-header-cell">Quantidade</th>
-                            <th class="table-header-cell">Limite Mínimo</th>
-                            <th class="table-header-cell">Status</th>
-                            <th class="table-header-cell">Categoria</th>
+                        <tr class="table-bg table-sticky">
+                            <th>Nome do Produto</th>
+                            <th>SKU</th>
+                            <th>Quantidade</th>
+                            <th>Limite Mínimo</th>
+                            <th>Status</th>
+                            <th>Categoria</th>
                             {% if perms.app.change_stocklevel %}
-                            <th class="table-header-cell">Ações</th>
+                            <th>Ações</th>
                             {% endif %}
                         </tr>
                     </thead>
                     <tbody>
                         {% for item in inventory %}
-                        <tr class="table-row {% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}{% endif %}">
-                            <td class="table-cell">{{ item.product.name }}</td>
-                            <td class="table-cell">{{ item.quantity }}</td>
-                            <td class="table-cell">{{ item.reorder_point }}</td>
-                            <td class="table-cell">{{ item.stock_status_label }}</td>
-                            <td class="table-cell">{{ item.product.category.name }}</td>                            
+                        <tr class="table-zebra {% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}{% endif %}">
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.sku }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.reorder_point }}</td>
+                            <td>{{ item.stock_status_label }}</td>
+                            <td>{{ item.product.category.name }}</td>                            
                             {% if perms.app.change_stocklevel %}
                             <td class="table-cell">
                                 <div class="d-flex gap-3">

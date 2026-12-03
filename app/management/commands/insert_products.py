@@ -10,23 +10,24 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         with transaction.atomic():
             # 1. Product categories
-            category_names = (
-                "Eletrônicos",
-                "Roupas",
-                "Casa e Cozinha",
-                "Alimentos e Bebidas",
-                "Livros e Papelaria",
-                "Saúde e Beleza",
-                "Brinquedos e Jogos",
-                "Joias e Acessórios",
-                "Produtos para Pets",
-                "Material de Escritório",
-                "Outros",
+            categories_codes = (
+                ("Eletrônicos", "ELT"),
+                ("Roupas", "RPA"),
+                ("Casa e Cozinha", "CSC"),
+                ("Alimentos e Bebidas", "ALM"),
+                ("Livros e Papelaria", "LVR"),
+                ("Saúde e Beleza", "SDB"),
+                ("Brinquedos e Jogos", "BRQ"),
+                ("Joias e Acessórios", "JIA"),
+                ("Produtos para Pets", "PET"),
+                ("Material de Escritório", "ESC"),
+                ("Outros", "OUT"),
             )
 
+
             categories = {
-                name: ProductCategory.objects.get_or_create(name=name)[0]
-                for name in category_names
+                name: ProductCategory.objects.get_or_create(name=name, sku_code=sku_code)[0]
+                for name, sku_code in categories_codes
             }
 
             # 2. Products
@@ -97,9 +98,12 @@ class Command(BaseCommand):
             for product in Product.objects.filter(
                 name__in=[item[0] for item in products_data]
             ):
+                product_id: int = product.pk
+                sku = product.category.sku_code + "_" + f'{product_id:05d}'
                 stock_levels.append(
                     StockLevel(
                         product=product,
+                        sku=sku,
                         quantity=25,
                         reorder_point=10
                     )

@@ -22,6 +22,7 @@ class ListInventory(PermissionRequiredMixin, ListView):
         if search_query:
             inventory = inventory.filter(
                 Q(product__name__icontains=search_query)
+                |Q(sku__icontains=search_query)
             )
 
         try:

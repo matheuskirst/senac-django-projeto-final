@@ -10,6 +10,8 @@ class ProductCategory(models.Model):
         unique=True
     )
 
+    sku_code = models.CharField(max_length=10)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
