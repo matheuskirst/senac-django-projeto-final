@@ -42,20 +42,20 @@ Produtos Registrados
                 {% if products %}
                 <table class="table">
                     <thead>
-                        <tr class="table-header-row">
-                            <th class="table-header-cell">Nome do Produto</th>
-                            <th class="table-header-cell">Descrição</th>
-                            <th class="table-header-cell">Categoria</th>
-                            <th class="table-header-cell">Ações</th>
+                        <tr class="table-bg table-sticky">
+                            <th>Nome do Produto</th>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for product in products %}
-                        <tr class="table-row">
-                            <td class="table-cell">{{ product.name }}</td>
-                            <td class="table-cell">{{ product.description }}</td>
-                            <td class="table-cell">{{ product.category }}</td>
-                            <td class="table-cell">
+                        <tr class="table-zebra">
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.description }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>
                                 <div class="d-flex gap-3">
                                     <a href="./{{ product.pk }}" class="btn btn-outline-primary">Editar</a>
                                     <button class="btn btn-danger">Remover</button>

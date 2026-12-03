@@ -78,7 +78,7 @@ Inventário
                             <td>{{ item.stock_status_label }}</td>
                             <td>{{ item.product.category.name }}</td>                            
                             {% if perms.app.change_stocklevel %}
-                            <td class="table-cell">
+                            <td>
                                 <div class="d-flex gap-3">
                                     <a href="" class="btn btn-outline-{% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}primary{% endif %}">Reabastecer</a>
                                     <a href="./{{ item.pk }}" class="btn btn-outline-primary">Editar</a>

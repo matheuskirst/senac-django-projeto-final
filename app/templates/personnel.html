@@ -45,19 +45,19 @@ Funcionários
                 {% if personnel %}
                 <table class="table">
                     <thead>
-                        <tr class="table-header-row">
-                            <th class="table-header-cell">Nome completo</th>
-                            <th class="table-header-cell">CPF</th>
-                            <th class="table-header-cell">Cargos</th>
-                            <th class="table-header-cell">Ações</th>
+                        <tr class="table-bg table-sticky">
+                            <th>Nome completo</th>
+                            <th>CPF</th>
+                            <th>Cargos</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for employee in personnel %}
-                        <tr class="table-row">
-                            <td class="table-cell">{{ employee.first_name }} {{ employee.last_name}}</td>
-                            <td class="table-cell">{{ employee.cpf }}</td>
-                            <td class="table-cell">
+                        <tr class="table-zebra">
+                            <td>{{ employee.first_name }} {{ employee.last_name}}</td>
+                            <td>{{ employee.cpf }}</td>
+                            <td>
                                 {% if employee.user.groups.all|length > 0 %}
                                 {% for role in employee.user.groups.all %}
                                 {{ role.name }}{% if forloop.revcounter == 2 %} e {% elif not forloop.last %}, {% endif %}
@@ -66,7 +66,7 @@ Funcionários
                                 Nenhum
                                 {% endif %}
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 <div class="d-flex gap-3">
                                     <a href="./{{ employee.id }}" class="btn btn-outline-primary">Editar</a>
                                     <button class="btn btn-danger">Remover</button>
