@@ -7,7 +7,6 @@
 * {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-    background-color: var(--body-bg);
     color: var(--text-color);
     box-sizing: border-box;
 }
@@ -20,35 +19,11 @@ body {
 }
 
 body {
+    background-color: var(--body-bg);
     display: flex;
     flex-direction: column;
 }
 
-div {
-    background-color: transparent;
-}
-
 a {
     text-decoration: none;
-    background-color: transparent;
-}
-
-h1 {
-    background-color: transparent;
-}
-
-form {
-    background-color: transparent;
-}
-
-option {
-    background-color: transparent;
-}
-
-label {
-    background-color: transparent;
-}
-
-p {
-    background-color: transparent;
 }

@@ -1,0 +1,33 @@
+.card {
+    min-width: 200px;
+    background-color: var(--body-bg-secondary);
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.card-header {}
+
+.card-body {
+    flex-wrap: wrap;
+}
+
+.card-content {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+.card-title {
+    margin-top: 0;
+}
+
+.card-subtitle {
+    font-weight: 500;
+    margin: 0;
+}
+
+.card-text {
+    margin: 0;
+    font-weight: 400;
+}

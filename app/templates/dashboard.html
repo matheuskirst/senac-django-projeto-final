@@ -6,13 +6,35 @@ WatchStock
 {% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container flex-column">
     <div class="d-flex flex-column">
         <h1 class="title">Bem vindo(a), {{ user.employee_profile|default:user.get_username }}!</h1>
         <p>Usuário: {{ user.get_username }}</p>
         {% if user.groups.length > 0 %}
         <p class="m-0">Cargos: {% for group in user.groups.all.all %}{{ group.name }}{% if not forloop.last %},{% endif %}{% endfor %}</p>
         {% else %}&nbsp;{% endif %}
+    </div>
+
+    <div class="d-flex flex-wrap mb-3">
+        {% if perms.app.view_employee_profile %}
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Funcionários</h4>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <h1 class="m-0">{{ personnel_count.total }}</h1>
+                    <h5 class="card-subtitle">Total</h5>
+                </div>
+                {% for role in personnel_count.roles %}
+                <div class="card-content">
+                    <h1 class="m-0">{{ role.total }}</h1>
+                    <h5 class="card-subtitle">{{ role.groups__name }}</h5>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

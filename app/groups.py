@@ -1,3 +1,3 @@
-ADMINISTRATOR_GROUP = 'Administrador'
-MANAGER_GROUP = 'Gerente'
-OPERATOR_GROUP = 'Operador'
+ADMINISTRATOR_GROUP = 'Administradores'
+MANAGER_GROUP = 'Gerentes'
+OPERATOR_GROUP = 'Operadores'
