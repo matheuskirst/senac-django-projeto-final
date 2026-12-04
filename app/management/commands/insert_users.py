@@ -17,7 +17,7 @@ class Command(BaseCommand):
         User = get_user_model()
 
         user = User.objects.create_user(
-            username='administrador',
+            username='JhonA',
             password='Teste12345',
             is_employee=True
         )
@@ -36,7 +36,7 @@ class Command(BaseCommand):
         User = get_user_model()
 
         user = User.objects.create_user(
-            username='gerente',
+            username='RobertoW',
             password='Teste12345',
             is_employee=True
         )
@@ -55,7 +55,7 @@ class Command(BaseCommand):
         User = get_user_model()
         
         user = User.objects.create_user(
-            username='operador',
+            username='CristianaW',
             password='Teste12345',
             is_employee=True
         )
@@ -64,7 +64,7 @@ class Command(BaseCommand):
 
         EmployeeProfile.objects.create(
             first_name="Cristiana",
-            last_name="Marston",
+            last_name="Winkel",
             cpf="32145666590",
             date_of_birth="2000-01-02",
             user=user
