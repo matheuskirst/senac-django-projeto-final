@@ -47,6 +47,26 @@
     }
 }
 
+.btn-success {
+    background-color: var(--success-color);
+    color: var(--button-text);
+    border: 1px solid #000000;
+
+    &:hover {
+        filter: brightness(70%);
+    }
+}
+
+.btn-outline-success {
+    background-color: transparent;
+    color: var(--success-color);
+    border: 1px solid #000000;
+
+    &:hover {
+        filter: brightness(70%);
+    }
+}
+
 .btn-danger {
     background-color: var(--danger-color);
     color: var(--button-text);
@@ -69,7 +89,7 @@
 
 .btn-warning {
     background-color: var(--warning-color);
-    color: var(--button-text);
+    color: #000000;
     border: 1px solid #000000;
 
     &:hover {

@@ -21,9 +21,12 @@ class Command(BaseCommand):
         try:
             group = Group.objects.get(name=ADMINISTRATOR_GROUP)
             employee_perm = ['view_employeeprofile', 'add_employeeprofile', 'change_employeeprofile', 'delete_employeeprofile']
-            supplier_perm = ['view_supplier', 'add_supplier', 'change_supplier', 'delete_supplier']
+            product_perm = ['add_product', 'view_product', 'change_product', 'delete_product']
+            stock_perm = ['view_inventoryrecord', 'add_inventoryrecord', 'change_inventoryrecord', 'delete_inventoryrecord']
+            orders_perm = ['add_resupplyorder', 'view_resupplyorder', 'change_resupplyorder', 'delete_resupplyorder']
+            ordersitem_perm = ['add_resupplyorderitem', 'view_resupplyorderitem', 'change_resupplyorderitem', 'delete_resupplyorderitem']
 
-            codenames = employee_perm + supplier_perm
+            codenames = employee_perm + product_perm, stock_perm, orders_perm, ordersitem_perm
 
             permissions = Permission.objects.filter(content_type__app_label='app', codename__in=codenames)
             for permission in permissions.all():
@@ -35,7 +38,7 @@ class Command(BaseCommand):
         try:
             group = Group.objects.get(name=MANAGER_GROUP)
             product_perm = ['add_product', 'view_product', 'change_product', 'delete_product']
-            stock_perm = ['view_stocklevel', 'add_stocklevel', 'change_stocklevel', 'delete_stocklevel']
+            stock_perm = ['view_inventoryrecord', 'add_inventoryrecord', 'change_inventoryrecord', 'delete_inventoryrecord']
             orders_perm = ['add_resupplyorder', 'view_resupplyorder', 'change_resupplyorder', 'delete_resupplyorder']
             ordersitem_perm = ['add_resupplyorderitem', 'view_resupplyorderitem', 'change_resupplyorderitem', 'delete_resupplyorderitem']
 
@@ -51,7 +54,7 @@ class Command(BaseCommand):
         try:
             group = Group.objects.get(name=OPERATOR_GROUP)
             product_perm = ['view_product']
-            stock_perm = ['view_stocklevel']
+            stock_perm = ['view_inventoryrecord']
             orders_perm = ['view_resupplyorder']
             ordersitem_perm = ['view_resupplyorderitem']
 

@@ -1,0 +1,128 @@
+
+<div>
+
+    <div class="table-topbar d-flex justify-content-space-between align-items-center">
+
+        <div>
+            <h2 class="sub-title">
+                Pedido #{{ order.id }}
+            </h2>
+
+            <p class="mt-3">
+                Criado em: {{ order.order_date|date:"d/m/Y H:i" }}
+            </p>
+
+            <p>
+                Status: {{ order.get_status_display }}
+            </p>
+        </div>
+
+        <span id="product-count">
+            {{ items|length }} produtos
+        </span>
+
+    </div>
+
+    <div class="container-tertiary mt-3">
+
+        <table class="table">
+
+            <thead class="table-bg table-sticky">
+                <tr>
+                    <th>Produto</th>
+                    <th>SKU</th>
+                    <th class="text-center">Estoque Atual</th>
+                    <th class="text-center">Ponto de Reposição</th>
+                    <th class="text-center">Qtd. Esperada</th>
+                    <th class="text-center">Qtd. Conferida</th>
+                    <th class="text-center">Validação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+
+                    <td>{{ item.product.name }}</td>
+
+                    <td>{{ item.product.sku }}</td>
+
+                    <td class="text-center">
+                        {{ item.product.stock_quantity }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ item.product.reorder_point }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ item.quantity }}
+                    </td>
+
+                    <td class="text-center">
+
+                        <form
+                            hx-post="{% url 'validate-resupply-item' order.id item.id %}"
+                            hx-target="#item-{{ item.id }}"
+                            hx-swap="outerHTML"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="number"
+                                name="counted_quantity"
+                                class="form-control w-05 mx-auto"
+                                min="0"
+                                value="{{ item.counted_quantity|default:'' }}"
+                                required
+                                {% if item.is_validated %}disabled{% endif %}
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-primary mt-3"
+                                {% if item.is_validated %}disabled{% endif %}
+                            >
+                                Conferir
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                    <td class="text-center">
+
+                        {% if item.is_validated %}
+                            <span class="text-success">
+                                Validado
+                            </span>
+                        {% else %}
+                            <span>
+                                Pendente
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="text-center">
+                        Este pedido não possui produtos.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

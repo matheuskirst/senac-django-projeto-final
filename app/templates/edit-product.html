@@ -9,27 +9,38 @@ Editar Produtos
 <div class="container-secondary w-4">
     <h1>Editar produto</h1>
 
-    <form action="" method="post" class="d-flex flex-column gap-3">
+    <form action="" method="post" id="form" class="d-flex flex-column">
         {% csrf_token %}
-        <div class="d-flex flex-column gap-3 border p-1">
-            <div class="d-flex flex-row justify-content-space-between gap-3">
-                <div class="d-flex flex-column col">
-                    <label for="name" class="form-label">Nome</label>
-                    <input type="text" id="name" name="name" value="{{ form.name.value|default_if_none:'' }}" class="form-control {% if form.name.errors %}border-danger{% endif %}">
-                    <div>
-                    {% if form.name.errors %}
-                    {% for error in form.name.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
-                    {% else %}&nbsp;{% endif %}
-                    </div>
-                </div>
 
-                <div class="d-flex flex-column">
+        <div>
+            <div>
+                <label for="name" class="form-label">Nome</label>
+                <input type="text" id="name" name="name" value="{{ form.name.value|default_if_none:'' }}" class="form-control {% if form.name.errors %}border-danger{% endif %}">
+                <div>
+                {% if form.name.errors %}
+                {% for error in form.name.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                {% else %}&nbsp;{% endif %}
+                </div>
+            </div>
+    
+            <div>
+                <label for="description" class="form-label">Descrição (Opcional)</label>
+                <textarea name="description" id="description" rows="5" value="{{ form.description.value|default_if_none:'' }}" class="form-control textarea-1 {% if form.description.errors %}border-danger{% endif %}"></textarea>
+                <div>
+                {% if form.description.errors %}
+                {% for error in form.description.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                {% else %}&nbsp;{% endif %}
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-space-between">
+                <div>
                     <label for="category" class="form-label">Categoria</label>
-                    <select name="category" id="category" class="form-control {% if form.category.errors %}border-danger{% endif %}">
+                    <select name="category" id="category" class="form-control {% if form.first_name.errors %}border-danger{% endif %}">
                         <option value="" selected>-- Nenhuma --</option>
                         {% if categories %}
                         {% for category in categories %}
-                        <option value="{{ category.pk }}" {% if product.category.pk|slugify == category.pk|slugify %} selected {% endif %}>{{ category.name }}</option>
+                        <option value="{{ category.pk }}" {% if form.category.value|slugify == category.pk|slugify %} selected {% endif %}>{{ category }}</option>
                         {% endfor %}
                         {% endif %}
                     </select>
@@ -39,21 +50,49 @@ Editar Produtos
                     {% else %}&nbsp;{% endif %}
                     </div>
                 </div>
-            </div>
-            <div class="d-flex flex-column">
-                <label for="description" class="form-label">Descrição</label>
-                <textarea name="description" id="description" rows="5" class="form-control textarea-1 {% if form.description.errors %}border-danger{% endif %}">{{ form.description.value|default_if_none:'' }}</textarea>
+    
                 <div>
-                {% if form.description.errors %}
-                {% for error in form.description.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
-                {% else %}&nbsp;{% endif %}
+                    <label for="brand" class="form-label">Marcas</label>
+                    <select name="brand" id="brand" class="form-control {% if form.first_name.errors %}border-danger{% endif %}">
+                        <option value="" selected>-- Nenhuma --</option>
+                        {% if brands %}
+                        {% for brand in brands %}
+                        <option value="{{ brand.pk }}" {% if form.brand.value|slugify == brand.pk|slugify %} selected {% endif %}>{{ brand }}</option>
+                        {% endfor %}
+                        {% endif %}
+                    </select>
+                    <div>
+                    {% if form.brand.errors %}
+                    {% for error in form.brand.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-space-between">
+                <div>
+                    <label for="stock_quantity" class="form-label">Quantidade</label>
+                    <input type="text" id="stock_quantity" name="stock_quantity" value="{{ form.stock_quantity.value|default:'0' }}" class="form-control {% if form.stock_quantity.errors %}border-danger{% endif %}">
+                    <div>
+                    {% if form.stock_quantity.errors %}
+                    {% for error in form.stock_quantity.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
+                </div>
+                <div>
+                    <label for="reorder_point" class="form-label">Limite</label>
+                    <input type="text" id="reorder_point" name="reorder_point" value="{{ form.reorder_point.value|default:'0' }}" class="form-control {% if form.reorder_point.errors %}border-danger{% endif %}">
+                    <div>
+                    {% if form.reorder_point.errors %}
+                    {% for error in form.reorder_point.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    {% else %}&nbsp;{% endif %}
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="d-flex justify-content-space-between align-items-center row mt-7">
-            <a href="{% url 'products' %}" class="btn btn-outline-primary max-w-1">Voltar</a>
-            <input type="submit" value="Salvar" class="btn btn-primary max-w-1">
+        <div class="d-flex justify-content-end">
+            <button class="btn btn-primary w-1">Salvar</button>
         </div>
     </form>
 </div>

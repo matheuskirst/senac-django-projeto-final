@@ -9,6 +9,6 @@ class Command(BaseCommand):
         management.call_command('create_groups')
         management.call_command('insert_products')
         management.call_command('auto_createsuperuser')
-        management.call_command('populate_db')
+        management.call_command('insert_users')
 
         print("done")

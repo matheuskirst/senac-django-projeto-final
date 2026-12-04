@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Pedidos de Reabastecimento
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+    <h1>Pedidos de Reabastecimento</h1>
+
+    <div>
+        <div class="d-flex flex-column">
+            <div class="d-flex table-topbar">
+                <form action="" method="get" class="container justify-content-end gap-3">
+                    <div class="d-flex flex-column">
+                        <label for="search" class="form-label">Pesquisar</label>
+                        <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}" placeholder="Nome ou SKU...">
+                    </div>
+
+                    <div class="d-flex flex-column">
+                        <label for="status" class="form-label">Status</label>
+                        <select name="status" id="status" class="form-control w-1">
+                            <option value="all" selected>Todos</option>
+                            {% if ResupplyOrderStatus %}
+                            {% for value, label in ResupplyOrderStatus.choices %}
+                            <option value="{{ value }}" {% if search.status|slugify == value|slugify %} selected {% endif %}>{{ label }}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-05">Buscar</button>
+                    </div>
+                    <div class="d-flex align-items-end">
+                        <a href="{% url 'inventory' %}" class="btn btn-outline-primary w-05">Limpar</a>
+                    </div>
+                </form>
+            </div>
+            
+            <h3>Itens: {{ orders|length }}</h3>
+            
+            <div class="container-tertiary flex-column justify-content-center">
+                {% if orders %}
+                <table class="table">
+                    <thead>
+                        <tr class="table-bg table-sticky">
+                            <th>Itens</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                            <th>Feito por</th>
+                            <!-- <th class="text-center">Ações</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr class="table-zebra {% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}{% endif %}">
+                            <td>{{ order.items.all|length }}</td>
+                            <td>{{ order.get_status_display }}</td>
+                            <td>{{ order.order_date }}</td>
+                            <td>{{ order.user }}</td>
+                            <!-- <td>
+                                <div class="d-flex justify-content-center">
+                                    <a href="./{{ item.pk }}" class="btn btn-outline-primary w-05">Ver</a>
+                                </div>
+                            </td> -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <h1>Nenhum pedido encontrado.</h1>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

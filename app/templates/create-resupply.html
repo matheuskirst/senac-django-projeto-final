@@ -1,0 +1,196 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Reabastecimento
+{% endblock %}
+
+{% block content %}
+<div class="container-secondary">
+
+    <h1>Enviar Pedido de Reabastecimento</h1>
+
+    <form method="POST" action="{% url 'create-resupply' %}" id="resupply-form">
+        {% csrf_token %}
+
+        <div class="container flex-column">
+
+            <div>
+                <label for="products" class="form-label">Buscar Produtos</label>
+
+                <input
+                    type="text"
+                    name="products"
+                    id="products"
+                    class="form-control"
+                    placeholder="Nome, SKU ou código..."
+                    hx-get="{% url 'search-products' %}"
+                    hx-trigger="input changed delay:250ms, search"
+                    hx-target="#result"
+                >
+
+                <div id="result" class="mt-3"></div>
+            </div>
+
+            <div class="mt-5">
+
+                <div class="table-topbar d-flex justify-content-space-between align-items-center">
+                    <h2 class="sub-title">Produtos do Pedido</h2>
+
+                    <span id="product-count">0 produtos</span>
+                </div>
+
+                <div class="container-tertiary mt-3">
+                    <table class="table">
+                        <thead class="table-bg table-sticky">
+                            <tr>
+                                <th>Produto</th>
+                                <th>SKU</th>
+                                <th class="text-center">Estoque Atual</th>
+                                <th class="text-center">Ponto de Reposição</th>
+                                <th class="text-center">Quantidade</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resupply-products">
+                            <tr>
+                                <td colspan="6" class="text-center">Nenhum produto selecionado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-5">
+                <button
+                    type="submit"
+                    class="btn btn-primary w-2"
+                    id="submit-resupply"
+                    disabled
+                >
+                    Criar Pedido de Reabastecimento
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script>
+    const selectedProducts = new Map();
+
+    function addProduct(product) {
+        if (selectedProducts.has(String(product.id))) {
+            return;
+        }
+
+        selectedProducts.set(String(product.id), {
+            ...product,
+            quantity: Math.max(
+                1,
+                product.reorderPoint - product.stock + 1
+            )
+        });
+
+        renderProducts();
+    }
+
+    function removeProduct(id) {
+        selectedProducts.delete(String(id));
+        renderProducts();
+    }
+
+    function updateQuantity(id, quantity) {
+        const product = selectedProducts.get(String(id));
+
+        if (!product) return;
+
+        product.quantity = Math.max(1, Number(quantity) || 1);
+
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const tbody = document.getElementById('resupply-products');
+        const count = document.getElementById('product-count');
+        const submit = document.getElementById('submit-resupply');
+        const searchInput = document.getElementById('products');
+
+        tbody.innerHTML = '';
+
+        if (selectedProducts.size === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center">
+                        Nenhum produto selecionado.
+                    </td>
+                </tr>
+            `;
+
+            count.textContent = '0 produtos';
+            submit.disabled = true;
+            return;
+        }
+
+        count.textContent = `${selectedProducts.size} produtos`;
+        submit.disabled = false;
+
+        selectedProducts.forEach(product => {
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${escapeHTML(product.name)}</td>
+                <td>${escapeHTML(product.sku)}</td>
+                <td class="text-center">${product.stock}</td>
+                <td class="text-center">${product.reorderPoint}</td>
+
+                <td class="text-center">
+                    <input
+                        type="number"
+                        class="form-control w-05 mx-auto"
+                        min="1"
+                        name="quantity_${product.id}"
+                        value="${product.quantity}"
+                        onchange="updateQuantity(
+                            '${product.id}',
+                            this.value
+                        )"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="product_ids"
+                        value="${product.id}"
+                    >
+                </td>
+
+                <td class="text-center">
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-danger"
+                        onclick="removeProduct('${product.id}')"
+                    >
+                        Remover
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        });
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[char]);
+    }
+
+</script>
+{% endblock %}

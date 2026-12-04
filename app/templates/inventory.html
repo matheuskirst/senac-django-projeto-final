@@ -24,7 +24,19 @@ Inventário
                             <option value="all" selected>Todos</option>
                             {% if categories %}
                             {% for category in categories %}
-                            <option value="{{ category.pk }}" {% if search.category|slugify == category.pk|slugify %} selected {% endif %}>{{ category.name }}</option>
+                            <option value="{{ category.pk }}" {% if search.category|slugify == category.pk|slugify %} selected {% endif %}>{{ category }}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex flex-column">
+                        <label for="status" class="form-label">Marcas</label>
+                        <select name="status" id="status" class="form-control w-1">
+                            <option value="all" selected>Todos</option>
+                            {% if brands %}
+                            {% for brand in brands %}
+                            <option value="{{ brand.pk }}" {% if search.brand|slugify == brand.pk|slugify %} selected {% endif %}>{{ brand }}</option>
                             {% endfor %}
                             {% endif %}
                         </select>
@@ -51,8 +63,9 @@ Inventário
                 </form>
             </div>
             
-            <div class="d-flex flex-column justify-content-center">
-                <h3>Itens: {{ inventory|length }}</h3>
+            <h3>Itens: {{ inventory|length }}</h3>
+            
+            <div class="container-tertiary flex-column justify-content-center">
                 {% if inventory %}
                 <table class="table">
                     <thead>
@@ -60,27 +73,25 @@ Inventário
                             <th>Nome do Produto</th>
                             <th>SKU</th>
                             <th>Quantidade</th>
-                            <th>Limite Mínimo</th>
+                            <th>Reposição</th>
                             <th>Status</th>
-                            <th>Categoria</th>
-                            {% if perms.app.change_stocklevel %}
-                            <th>Ações</th>
+                            {% if perms.app.change_product %}
+                            <th class="text-center">Ações</th>
                             {% endif %}
                         </tr>
                     </thead>
                     <tbody>
                         {% for item in inventory %}
                         <tr class="table-zebra {% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}{% endif %}">
-                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.name }}</td>
                             <td>{{ item.sku }}</td>
-                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.stock_quantity }}</td>
                             <td>{{ item.reorder_point }}</td>
-                            <td>{{ item.stock_status_label }}</td>
-                            <td>{{ item.product.category.name }}</td>                            
-                            {% if perms.app.change_stocklevel %}
+                            <td>{{ item.stock_status_label }}</td>  
+                            {% if perms.app.change_product %}
                             <td>
                                 <div class="d-flex gap-3">
-                                    <a href="" class="btn btn-outline-{% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}primary{% endif %}">Reabastecer</a>
+                                    <a href="{% url 'create-resupply' %}" class="btn btn-outline-{% if item.is_out_of_stock %}danger{% elif item.is_low_stock %}warning{% else %}primary{% endif %}">Reabastecer</a>
                                     <a href="./{{ item.pk }}" class="btn btn-outline-primary">Editar</a>
                                 </div>
                             </td>

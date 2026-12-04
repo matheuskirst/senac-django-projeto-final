@@ -2,115 +2,242 @@ from django.core.management import BaseCommand
 from django.db import transaction
 
 from ...enums import StockLevelStatus
-from ...models import Product, ProductCategory, StockLevel
+from ...models import Product,  Brand, Category
 
 class Command(BaseCommand):
     help = "Populate the database with products"
 
     def handle(self, *args, **options):
+
         with transaction.atomic():
-            # 1. Product categories
             categories_codes = (
-                ("Eletrônicos", "ELT"),
-                ("Roupas", "RPA"),
-                ("Casa e Cozinha", "CSC"),
-                ("Alimentos e Bebidas", "ALM"),
-                ("Livros e Papelaria", "LVR"),
-                ("Saúde e Beleza", "SDB"),
-                ("Brinquedos e Jogos", "BRQ"),
-                ("Joias e Acessórios", "JIA"),
-                ("Produtos para Pets", "PET"),
-                ("Material de Escritório", "ESC"),
+                ("Processadores", "CPU"),
+                ("Placas de Vídeo", "GPU"),
+                ("Memórias", "RAM"),
+                ("Discos Rígidos", "HDD"),
+                ("Discos Sólidos", "SSD"),
+                ("Fontes", "PSU"),
                 ("Outros", "OUT"),
             )
 
-
             categories = {
-                name: ProductCategory.objects.get_or_create(name=name, sku_code=sku_code)[0]
-                for name, sku_code in categories_codes
+                name: Category.objects.get_or_create(name=name, code=code)[0]
+                for name, code in categories_codes
             }
 
-            # 2. Products
-            products_data = (
-                ("Smartphone Samsung Galaxy", "Smartphone com 128GB de armazenamento.", "Eletrônicos"),
-                ("Notebook Lenovo IdeaPad", "Notebook Intel Core i5 com 16GB de RAM.", "Eletrônicos"),
-                ("Fone Bluetooth JBL", "Fone de ouvido sem fio com cancelamento de ruído.", "Eletrônicos"),
-                ("Smart TV LG 50", "Smart TV 4K de 50 polegadas.", "Eletrônicos"),
-                ("Mouse Logitech", "Mouse sem fio ergonômico.", "Eletrônicos"),
-
-                ("Camiseta Básica", "Camiseta de algodão disponível em vários tamanhos.", "Roupas"),
-                ("Calça Jeans", "Calça jeans tradicional de corte moderno.", "Roupas"),
-                ("Jaqueta de Couro", "Jaqueta casual de couro sintético.", "Roupas"),
-                ("Tênis Esportivo", "Tênis confortável para atividades físicas.", "Roupas"),
-
-                ("Liquidificador", "Liquidificador com capacidade de 2 litros.", "Casa e Cozinha"),
-                ("Jogo de Panelas", "Conjunto antiaderente com cinco peças.", "Casa e Cozinha"),
-                ("Cafeteira Elétrica", "Cafeteira com capacidade para 30 xícaras.", "Casa e Cozinha"),
-                ("Air Fryer", "Fritadeira elétrica sem óleo de 4 litros.", "Casa e Cozinha"),
-
-                ("Café Torrado e Moído", "Pacote de café tradicional de 500g.", "Alimentos e Bebidas"),
-                ("Chocolate ao Leite", "Barra de chocolate ao leite de 90g.", "Alimentos e Bebidas"),
-                ("Suco de Laranja", "Suco de laranja em embalagem de 1 litro.", "Alimentos e Bebidas"),
-                ("Biscoito Integral", "Biscoito integral para consumo diário.", "Alimentos e Bebidas"),
-
-                ("O Pequeno Príncipe", "Livro clássico de Antoine de Saint-Exupéry.", "Livros e Papelaria"),
-                ("Caderno Universitário", "Caderno de 200 folhas com capa dura.", "Livros e Papelaria"),
-                ("Caneta Esferográfica", "Caneta azul com ponta média de 1.0mm.", "Livros e Papelaria"),
-
-                ("Shampoo Hidratante", "Shampoo para hidratação diária dos cabelos.", "Saúde e Beleza"),
-                ("Protetor Solar FPS 50", "Protetor solar facial com proteção FPS 50.", "Saúde e Beleza"),
-                ("Creme Hidratante", "Creme hidratante corporal.", "Saúde e Beleza"),
-
-                ("Lego Clássico", "Blocos de montar para estimular a criatividade.", "Brinquedos e Jogos"),
-                ("Jogo de Xadrez", "Tabuleiro de xadrez com peças de madeira.", "Brinquedos e Jogos"),
-                ("Quebra-Cabeça", "Quebra-cabeça com 1000 peças.", "Brinquedos e Jogos"),
-
-                ("Relógio Masculino", "Relógio analógico com pulseira de aço.", "Joias e Acessórios"),
-                ("Colar Feminino", "Colar delicado com pingente de coração.", "Joias e Acessórios"),
-                ("Óculos de Sol", "Óculos de sol com proteção UV400.", "Joias e Acessórios"),
-
-                ("Ração para Cães", "Ração para cães adultos em embalagem de 3kg.", "Produtos para Pets"),
-                ("Brinquedo para Gatos", "Brinquedo interativo para gatos.", "Produtos para Pets"),
-                ("Cama para Cachorro", "Cama confortável e lavável para cães.", "Produtos para Pets"),
-
-                ("Teclado Mecânico", "Teclado mecânico com iluminação RGB.", "Material de Escritório"),
-                ("Organizador de Mesa", "Organizador para materiais de escritório.", "Material de Escritório"),
-                ("Papel A4", "Pacote com 500 folhas de papel sulfite.", "Material de Escritório"),
-
-                ("Mochila Casual", "Mochila resistente com compartimento para notebook.", "Outros"),
-                ("Garrafa Térmica", "Garrafa térmica de aço inoxidável de 1 litro.", "Outros"),
-                ("Guarda-Chuva", "Guarda-chuva compacto e resistente.", "Outros"),
+            brands_codes = (
+                ("Intel", "INT"),
+                ("Nvidia", "NVD"),
+                ("AMD", "AMD"),
+                ("Samsung", "SAM"),
+                ("Outros", "OUT"),
             )
 
+            brands = {
+                name: Brand.objects.get_or_create(name=name, code=code)[0]
+                for name, code in brands_codes
+            }
+        
             products = [
-                Product(
-                    name=name,
-                    description=description,
-                    category=categories[category_name],
-                )
-                for name, description, category_name in products_data
+                # Processadores
+                {
+                    "name": "Intel Core i5-12400F",
+                    "sku": "INT-CPU-001",
+                    "description": "Processador Intel Core i5 de 12ª geração, 6 núcleos.",
+                    "brand": "Intel",
+                    "category": "Processadores",
+                    "stock_quantity": 15,
+                    "reorder_point": 10,
+                },
+                {
+                    "name": "Intel Core i7-13700K",
+                    "sku": "INT-CPU-002",
+                    "description": "Processador Intel Core i7 de 13ª geração.",
+                    "brand": "Intel",
+                    "category": "Processadores",
+                    "stock_quantity": 4,
+                    "reorder_point": 8,
+                },
+                {
+                    "name": "AMD Ryzen 5 5600",
+                    "sku": "AMD-CPU-001",
+                    "description": "Processador AMD Ryzen 5 com 6 núcleos e 12 threads.",
+                    "brand": "AMD",
+                    "category": "Processadores",
+                    "stock_quantity": 0,
+                    "reorder_point": 10,
+                },
+                {
+                    "name": "AMD Ryzen 7 7800X3D",
+                    "sku": "AMD-CPU-002",
+                    "description": "Processador AMD Ryzen 7 com tecnologia 3D V-Cache.",
+                    "brand": "AMD",
+                    "category": "Processadores",
+                    "stock_quantity": 12,
+                    "reorder_point": 5,
+                },
+
+                # Placas de Vídeo
+                {
+                    "name": "NVIDIA GeForce RTX 3060 12GB",
+                    "sku": "NVD-GPU-001",
+                    "description": "Placa de vídeo NVIDIA GeForce RTX 3060 com 12GB GDDR6.",
+                    "brand": "Nvidia",
+                    "category": "Placas de Vídeo",
+                    "stock_quantity": 3,
+                    "reorder_point": 8,
+                },
+                {
+                    "name": "NVIDIA GeForce RTX 4070 SUPER",
+                    "sku": "NVD-GPU-002",
+                    "description": "Placa de vídeo NVIDIA RTX 4070 SUPER com 12GB GDDR6X.",
+                    "brand": "Nvidia",
+                    "category": "Placas de Vídeo",
+                    "stock_quantity": 7,
+                    "reorder_point": 5,
+                },
+                {
+                    "name": "AMD Radeon RX 7600",
+                    "sku": "AMD-GPU-001",
+                    "description": "Placa de vídeo AMD Radeon RX 7600 com 8GB GDDR6.",
+                    "brand": "AMD",
+                    "category": "Placas de Vídeo",
+                    "stock_quantity": 0,
+                    "reorder_point": 5,
+                },
+
+                # Memórias
+                {
+                    "name": "Samsung DDR4 8GB 3200MHz",
+                    "sku": "SAM-RAM-001",
+                    "description": "Memória RAM DDR4 de 8GB com frequência de 3200MHz.",
+                    "brand": "Samsung",
+                    "category": "Memórias",
+                    "stock_quantity": 25,
+                    "reorder_point": 15,
+                },
+                {
+                    "name": "Samsung DDR4 16GB 3200MHz",
+                    "sku": "SAM-RAM-002",
+                    "description": "Memória RAM DDR4 de 16GB com frequência de 3200MHz.",
+                    "brand": "Samsung",
+                    "category": "Memórias",
+                    "stock_quantity": 6,
+                    "reorder_point": 10,
+                },
+                {
+                    "name": "Samsung DDR5 32GB 5600MHz",
+                    "sku": "SAM-RAM-003",
+                    "description": "Memória RAM DDR5 de 32GB com frequência de 5600MHz.",
+                    "brand": "Samsung",
+                    "category": "Memórias",
+                    "stock_quantity": 0,
+                    "reorder_point": 8,
+                },
+
+                # Discos Rígidos
+                {
+                    "name": "Seagate Barracuda 1TB",
+                    "sku": "OUT-HDD-001",
+                    "description": "HD interno SATA de 1TB para desktops.",
+                    "brand": "Outros",
+                    "category": "Discos Rígidos",
+                    "stock_quantity": 18,
+                    "reorder_point": 10,
+                },
+                {
+                    "name": "Seagate Barracuda 2TB",
+                    "sku": "OUT-HDD-002",
+                    "description": "HD interno SATA de 2TB para desktops.",
+                    "brand": "Outros",
+                    "category": "Discos Rígidos",
+                    "stock_quantity": 4,
+                    "reorder_point": 8,
+                },
+
+                # Discos Sólidos
+                {
+                    "name": "Samsung 970 EVO Plus 500GB",
+                    "sku": "SAM-SSD-001",
+                    "description": "SSD NVMe M.2 de 500GB com interface PCIe 3.0.",
+                    "brand": "Samsung",
+                    "category": "Discos Sólidos",
+                    "stock_quantity": 12,
+                    "reorder_point": 8,
+                },
+                {
+                    "name": "Samsung 990 PRO 1TB",
+                    "sku": "SAM-SSD-002",
+                    "description": "SSD NVMe M.2 de 1TB com interface PCIe 4.0.",
+                    "brand": "Samsung",
+                    "category": "Discos Sólidos",
+                    "stock_quantity": 2,
+                    "reorder_point": 8,
+                },
+
+                # Fontes
+                {
+                    "name": "Corsair CV550 550W",
+                    "sku": "OUT-PSU-001",
+                    "description": "Fonte de alimentação de 550W com certificação 80 Plus Bronze.",
+                    "brand": "Outros",
+                    "category": "Fontes",
+                    "stock_quantity": 9,
+                    "reorder_point": 5,
+                },
+                {
+                    "name": "Corsair RM750e 750W",
+                    "sku": "OUT-PSU-002",
+                    "description": "Fonte modular de 750W com certificação 80 Plus Gold.",
+                    "brand": "Outros",
+                    "category": "Fontes",
+                    "stock_quantity": 3,
+                    "reorder_point": 6,
+                },
+
+                # Outros
+                {
+                    "name": "Intel Wi-Fi 6 AX200",
+                    "sku": "INT-OUT-001",
+                    "description": "Adaptador de rede sem fio Wi-Fi 6 PCIe.",
+                    "brand": "Intel",
+                    "category": "Outros",
+                    "stock_quantity": 14,
+                    "reorder_point": 8,
+                },
+                {
+                    "name": "Samsung Monitor 24 polegadas",
+                    "sku": "SAM-OUT-001",
+                    "description": "Monitor LED Full HD de 24 polegadas.",
+                    "brand": "Samsung",
+                    "category": "Outros",
+                    "stock_quantity": 5,
+                    "reorder_point": 8,
+                },
             ]
 
-            Product.objects.bulk_create(products)
-
-            stock_levels = []
-
-            for product in Product.objects.filter(
-                name__in=[item[0] for item in products_data]
-            ):
-                product_id: int = product.pk
-                sku = product.category.sku_code + "_" + f'{product_id:05d}'
-                stock_levels.append(
-                    StockLevel(
-                        product=product,
-                        sku=sku,
-                        quantity=25,
-                        reorder_point=10
-                    )
+            for data in products:
+                product, created = Product.objects.get_or_create(
+                    name=data["name"],
+                    defaults={
+                        "description": data["description"],
+                        "brand": brands[data["brand"]],
+                        "category": categories[data["category"]],
+                        "stock_quantity": data["stock_quantity"],
+                        "reorder_point": data["reorder_point"],
+                        "sku": f"TMP-{data['name'][:30]}",
+                    }
                 )
 
-            StockLevel.objects.bulk_create(stock_levels)
+                if created:
+                    product.sku = (
+                        f"{product.category.code}-"
+                        f"{product.brand.code}-"
+                        f"{product.pk:05d}"
+                    )
 
+                    product.save(update_fields=["sku"])
+
+        print(f"Created {len(brands)} brands.")
         print(f"Created {len(categories)} categories.")
         print(f"Created {len(products)} products.")
-        print(f"Created {len(stock_levels)} stock records.")

@@ -72,6 +72,11 @@
     flex-direction: column;
 }
 
+.container-tertiary {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
 .d-flex {
     display: flex !important;
 }
@@ -289,4 +294,13 @@
 .sub-title {
     background-color: transparent;
     margin: 0;
+}
+
+.top-sticky {
+    position: sticky;
+    top: 0;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
 }

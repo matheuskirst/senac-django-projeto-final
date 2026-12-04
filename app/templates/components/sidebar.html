@@ -1,6 +1,7 @@
 {% load static %}
 <aside class="d-flex bg-body-secondary border-right">
     <nav class="navbar flex-column w-15 gap-3 mt-3">
+
         {% if perms.app.view_employeeprofile %}
         <details class="collapsible w-1" open>
             <summary class="collapsible-title">
@@ -18,7 +19,7 @@
         </details>
         {% endif %}
 
-        {% if perms.app.view_stocklevel %}
+        {% if perms.app.view_product %}
         <details class="collapsible w-1" open>
             <summary class="collapsible-title">
                 <span>Inventário</span>
@@ -27,39 +28,41 @@
                 </svg>
             </summary>
             <div class="collapsible-content">
-                <a href="{% url 'inventory' %}" class="nav-link">Ver Inventário</a>
-
                 {% if perms.app.add_product %}
                 <a href="{% url 'register-product' %}" class="nav-link">Registrar novo produto</a>
                 {% endif %}
 
-                {% if perms.app.view_product and perms.app.change_product %}
-                <a href="{% url 'products' %}" class="nav-link">Produtos registrados</a>
-                {% endif %}
+                <a href="{% url 'inventory' %}" class="nav-link">Ver Inventário</a>
 
-                {% if perms.app.view_stockmovement %}
+                {% if perms.app.view_inventoryrecord %}
                 <a href="{% url 'inventory-history' %}" class="nav-link">Histórico</a>
                 {% endif %}
             </div>
         </details>
         {% endif %}
-        
+
         {% if perms.app.view_resupplyorder %}
         <details class="collapsible w-1" open>
             <summary class="collapsible-title">
-                <span>Pedidos</span>
+                <span>Reabastecimento</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-down" viewBox="0 0 16 16">
                     <path d="M3.204 5h9.592L8 10.481zm-.753.659 4.796 5.48a1 1 0 0 0 1.506 0l4.796-5.48c.566-.647.106-1.659-.753-1.659H3.204a1 1 0 0 0-.753 1.659"/>
                 </svg>
             </summary>
             <div class="collapsible-content">
                 {% if perms.app.add_resupplyorder %}
-                <a href="{% url 'request-resupply' %}" class="nav-link">Emitir Pedido de Reabastecimento</a>
+                <a href="{% url 'create-resupply' %}" class="nav-link">Novo Pedido</a>
                 {% endif %}
-                <a href="" class="nav-link">Iniciar Conferência de Reabastecimento</a>
+                
+                <a href="{% url 'resupply' %}" class="nav-link">Ver Pedidos</a>
+
+                <!-- {% if perms.app.view_resupplyorder %}
+                <a href="{% url 'resupply-checkin' %}" class="nav-link">Realizar Conferência</a>
+                {% endif %} -->
             </div>
         </details>
         {% endif %}
+
     </nav>
     <script>
         let currentPath = location.pathname

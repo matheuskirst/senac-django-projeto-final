@@ -23,8 +23,8 @@ class RegisterEmployee(PermissionRequiredMixin, FormView):
             employee: EmployeeProfile = form.save(commit=False)
 
             user = User.objects.create_user(
-                username= employee.cpf,
-                password= form.cleaned_data['password'],
+                username=form.cleaned_data['username'],
+                password=form.cleaned_data['password'],
                 is_employee = True
             )
 

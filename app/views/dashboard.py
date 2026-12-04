@@ -4,7 +4,8 @@ from django.contrib.auth.models import Group
 from django.views.generic import TemplateView
 from django.db.models import Count
 
-from ..models import EmployeeProfile, Product, StockLevel, ResupplyOrder
+from ..enums import ResupplyOrderStatus
+from ..models import EmployeeProfile, Product, ResupplyOrder
 
 class Dashboard(LoginRequiredMixin, TemplateView):
     template_name = "dashboard.html"
@@ -15,8 +16,8 @@ class Dashboard(LoginRequiredMixin, TemplateView):
         User = get_user_model()
 
         context["personnel_count"] = None
-        context["registered_products_count"] = None
         context["in_stock_count"] = None
+        context["resupply_pending"] = None
 
         if self.request.user.has_perm("app.view_employeeprofile"):
             total = EmployeeProfile.objects.count()
@@ -27,19 +28,17 @@ class Dashboard(LoginRequiredMixin, TemplateView):
                 .annotate(total=Count("id"))
             )
 
-            print(group_counts)
-
             context["personnel_count"] = {
                 "total": total,
                 "roles": group_counts
             }
 
         if self.request.user.has_perm("app.view_product"):
-            registered_products_count = Product.objects.count()
-            context["registered_products_count"] = registered_products_count
-
-        if self.request.user.has_perm("app.view_stocklevel"):
-            in_stock_count = StockLevel.objects.count()
+            in_stock_count = Product.objects.count()
             context["in_stock_count"] = in_stock_count
+
+        if self.request.user.has_perm("app.view_resupplyorder"):
+            resupply_pending = ResupplyOrder.objects.filter(status=ResupplyOrderStatus.PENDING).count()
+            context["resupply_pending"] = resupply_pending
 
         return context

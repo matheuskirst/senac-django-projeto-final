@@ -1,9 +1,12 @@
 from .user import User
 from .employee_profile import EmployeeProfile
-from .supplier import Supplier
+
+from .category import Category
+from .brand import Brand
+
 from .product import Product
-from .product_category import ProductCategory
-from .stock_level import StockLevel
-from .stock_movement import StockMovement
+
+from .inventory_record import InventoryRecord
+
 from .resupply_order import ResupplyOrder
 from .resupply_order_item import ResupplyOrderItem

@@ -1,0 +1,37 @@
+
+{% for product in products %}
+
+<div class="border p-1 mb-3 d-flex justify-content-space-between align-items-center">
+
+    <div>
+        <strong>{{ product.name }}</strong>
+
+        <div>
+            <small>
+                SKU: {{ product.sku }}
+                |
+                Estoque: {{ product.stock_quantity }}
+                |
+                Reposição: {{ product.reorder_point }}
+            </small>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        class="btn btn-sm btn-outline-primary"
+        onclick="addProduct({
+            id: '{{ product.pk }}',
+            name: '{{ product.name|escapejs }}',
+            sku: '{{ product.sku|escapejs }}',
+            stock: '{{ product.stock_quantity }}',
+            reorderPoint: '{{ product.reorder_point }}'
+        })"
+    >
+        Adicionar
+    </button>
+</div>
+
+{% empty %}
+<p>Nenhum produto encontrado.</p>
+{% endfor %}

@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.validators import MinLengthValidator
 
-class ProductCategory(models.Model):
+class Category(models.Model):
     name = models.CharField(
         max_length=100,
         validators=[
@@ -10,7 +10,7 @@ class ProductCategory(models.Model):
         unique=True
     )
 
-    sku_code = models.CharField(max_length=10)
+    code = models.CharField(max_length=10)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

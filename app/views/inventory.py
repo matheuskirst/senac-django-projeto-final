@@ -3,30 +3,36 @@ from django.views.generic import ListView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 
 from ..enums import StockLevelStatus
-from ..models import StockLevel, ProductCategory
+from ..models import Product, Category, Brand
 
 class ListInventory(PermissionRequiredMixin, ListView):
-    permission_required = ["app.view_stocklevel"]
+    permission_required = ["app.view_product"]
 
     template_name = "inventory.html"
-    model = StockLevel
+    model = Product
     context_object_name = "inventory"
 
     def get_queryset(self):
         search_query = self.request.GET.get(key="search", default="").strip()
         selected_category = self.request.GET.get(key="category", default="")
+        selected_brand = self.request.GET.get(key="brand", default="")
         selected_status = self.request.GET.get(key="status", default="")
 
-        inventory = StockLevel.objects.all()
+        inventory = Product.objects.all()
 
         if search_query:
             inventory = inventory.filter(
-                Q(product__name__icontains=search_query)
+                Q(name__icontains=search_query)
                 |Q(sku__icontains=search_query)
             )
 
         try:
-            inventory = inventory.filter(product__category__pk=int(selected_category))
+            inventory = inventory.filter(category__pk=int(selected_category))
+        except:
+            pass
+
+        try:
+            inventory = inventory.filter(brand__pk=int(selected_brand))
         except:
             pass
 
@@ -49,9 +55,11 @@ class ListInventory(PermissionRequiredMixin, ListView):
             "status": selected_status
         }
 
-        categories = ProductCategory.objects.all()
+        categories = Category.objects.all()
+        brands = Brand.objects.all()
         context["StockLevelStatus"] = StockLevelStatus
         context["categories"] = categories
+        context["brands"] = brands
         context["search"] = last_search
 
         return context

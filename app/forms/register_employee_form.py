@@ -3,10 +3,17 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.core.validators import MinLengthValidator
 
 from ..models import EmployeeProfile
 
 class RegisterEmployeeForm(forms.ModelForm):
+    username = forms.CharField(
+        max_length=100,
+        validators=[
+            MinLengthValidator(3, "O campo deve conter pelo menos 3 caractere."),
+        ]
+    )
     password = forms.CharField(max_length=100)
     confirm_password = forms.CharField(max_length=100)
 

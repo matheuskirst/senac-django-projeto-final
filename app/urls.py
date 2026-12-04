@@ -5,16 +5,18 @@ from .forms import AppAuthenticationForm
 from .views import (
     EditEmployee,
     EditProduct,
-    EditStock,
     Dashboard,
-    ListInventoryHistory,
+    ListHistory,
     ListInventory,
     ListPersonnel,
-    ListProduct,
-    NewResupplyOrder,
     RegisterEmployee,
     RegisterProduct,
-    RegisterSupplier,
+    ResupplyOrders,
+    CreateResupply,
+    SearchProducts,
+    ResupplyCheckinOrder,
+    ResupplyCheckin,
+    ValidateResupplyItem
 )
 
 urlpatterns = [
@@ -30,21 +32,17 @@ urlpatterns = [
     path("personnel/", ListPersonnel.as_view(), name="personnel"),
     path("personnel/register/", RegisterEmployee.as_view(), name="register-employee"),
     path("personnel/<int:id>/", EditEmployee.as_view(), name="edit-employee"),
-    
-    path("suppliers/register/", RegisterSupplier.as_view(), name="register-supplier"),
 
-    path("products/", ListProduct.as_view(), name="products"),
-    path("products/register/", RegisterProduct.as_view(), name="register-product"),
-    path("products/<int:id>/", EditProduct.as_view(), name="edit-product"),
-
-    path("inventory/", ListInventory.as_view(), name="inventory"),
     path("inventory/register/", RegisterProduct.as_view(), name="register-product"),
-    path("inventory/<int:id>/", EditStock.as_view(), name="edit-stock"),
-    path("inventory/history/", ListInventoryHistory.as_view(), name="inventory-history"),
+    path("inventory/", ListInventory.as_view(), name="inventory"),
+    path("inventory/<int:id>/", EditProduct.as_view(), name="edit-product"),
+    path("inventory/history/", ListHistory.as_view(), name="inventory-history"),
 
-    # path("orders/resupply", "", name="resupply-orders"),
-    path("orders/resupply/new", NewResupplyOrder.as_view(), name="request-resupply"),
-
-    # path("shipments", "", name="shipments"),
-    # path("shipment/checkin", "", name="check-shipment"),
+    path("resupply/", ResupplyOrders.as_view(), name="resupply"),
+    path("resupply/<int:id>", ResupplyOrders.as_view(), name="view-resupply"),
+    path("resupply/new", CreateResupply.as_view(), name="create-resupply"),
+    path("resupply/search", SearchProducts.as_view(), name="search-products"),
+    path("resupply/checkin", ResupplyCheckin.as_view(), name="resupply-checkin"),
+    path("resupply/checkin/<int:order_id>", ResupplyCheckinOrder.as_view(), name="resupply-checkin-order"),
+    path("resupply/checkin/<int:order_id>/validate/<int:item_id>", ValidateResupplyItem.as_view(), name="validate-resupply-item"),
 ]

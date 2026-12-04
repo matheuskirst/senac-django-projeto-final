@@ -28,6 +28,7 @@
 }
 
 .table thead tr th {
+    text-align: left;
     padding: 8px;
     color: var(--table-header-text);
     background-color: transparent;
@@ -39,20 +40,20 @@
 
     &.warning,
     &.danger {
-        .table-cell {
+        td {
             font-weight: 500;
         }
     }
 
     &.warning {
-        .table-cell {
+        td {
             border-color: var(--warning-color);
             color: var(--warning-color);
         }
     }
     
     &.danger {
-        .table-cell {
+        td {
             border-color: var(--danger-color);
             color: var(--danger-color);
         }

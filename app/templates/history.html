@@ -14,12 +14,12 @@ Histórico de Movimento
             <div class="d-flex table-topbar">
                 <form action="" method="get" class="container justify-content-end gap-3">
                     <div class="d-flex flex-column">
-                        <label for="search" class="form-label">Descrição</label>
+                        <label for="search" class="form-label">Pesquisa</label>
                         <input type="search" name="search" id="search" class="form-control w-2" value="{{ search.search_field }}">
                     </div>
                     <div class="d-flex flex-column">
-                        <label for="category" class="form-label">Tipo</label>
-                        <select name="category" id="category" class="form-control">
+                        <label for="movement_type" class="form-label">Tipo</label>
+                        <select name="movement_type" id="movement_type" class="form-control">
                             <option value="all" selected>Todos</option>
                             {% if MovementType %}
                             {% for value, label in MovementType.choices %}
@@ -32,7 +32,7 @@ Histórico de Movimento
                         <button type="submit" class="btn btn-primary w-05">Buscar</button>
                     </div>
                     <div class="d-flex align-items-end">
-                        <a href="" class="btn btn-outline-primary w-05">Limpar</a>
+                        <a href="{% url 'inventory-history' %}" class="btn btn-outline-primary w-05">Limpar</a>
                     </div>
                 </form>
             </div>
@@ -44,24 +44,30 @@ Histórico de Movimento
                     <thead>
                         <tr class="table-bg table-sticky">
                             <th>Produto</th>
+                            <th>SKU</th>
                             <th>Tipo de Movimento</th>
                             <th>Quantidade</th>
+                            <th>Responsável</th>
                             <th>Descrição</th>
+                            <th>Data</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for record in history %}
                         <tr>
                             <td>{{ record.product.name }}</td>
+                            <td>{{ record.product.sku }}</td>
                             <td>{{ record.get_movement_type_display }}</td>
                             <td>{{ record.quantity }}</td>
+                            <td>{{ record.user.employee_profile }}</td>
                             <td class="{% if not record.description %}text-center{% endif %}">{{ record.description|default_if_none:"---" }}</td>
+                            <td class="text-center">{{ record.created_at|date:'d/m/Y - H:i' }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
                 {% else %}
-                <h1>Nenhum recorde registrado.</h1>
+                <h1>Nenhum recorde encontrado.</h1>
                 {% endif %}
             </div>
         </div>
