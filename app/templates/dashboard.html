@@ -8,60 +8,66 @@ WatchStock
 {% block content %}
 <div class="container flex-column">
     <div class="d-flex flex-column">
-        <h1 class="title">Bem vindo(a), {{ user.employee_profile|default:user.get_username }}!</h1>
+        <h1 class="mb-0">Bem vindo(a), {{ user.employee_profile|default:user.get_username }}!</h1>
         <p>Usuário: {{ user.get_username }}</p>
-        {% if user.groups.length > 0 %}
-        <p class="m-0">Cargos: {% for group in user.groups.all.all %}{{ group.name }}{% if not forloop.last %},{% endif %}{% endfor %}</p>
+        {% if user.groups.all %}
+        <p class="m-0">Cargos: {% for group in user.groups.all %}{{ group.name }}{% if not forloop.last %},{% endif %}{% endfor %}</p>
         {% else %}&nbsp;{% endif %}
     </div>
 
-    <div class="d-flex align-items-start gap-3 mb-3">
+    <div class="d-flex align-items-start gap-3 mt-3 mb-3">
         {% if perms.app.view_employeeprofile %}
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Funcionários</h4>
-            </div>
-            <div class="card-body">
-                <div class="card-content">
-                    <h1 class="m-0">{{ personnel_count.total }}</h1>
-                    <h5 class="card-subtitle">Total</h5>
+        <a href="{% url 'personnel' %}">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Funcionários</h4>
                 </div>
-                {% for role in personnel_count.roles %}
-                <div class="card-content">
-                    <h1 class="m-0">{{ role.total|default_if_none:0 }}</h1>
-                    <h5 class="card-subtitle">{{ role.groups__name|default_if_none:0 }}</h5>
+                <div class="card-body">
+                    <div class="card-content">
+                        <h1 class="m-0">{{ personnel_count.total }}</h1>
+                        <h5 class="card-subtitle">Total</h5>
+                    </div>
+                    {% for role in personnel_count.roles %}
+                    <div class="card-content">
+                        <h1 class="m-0">{{ role.total|default_if_none:0 }}</h1>
+                        <h5 class="card-subtitle">{{ role.groups__name|default_if_none:0 }}</h5>
+                    </div>
+                    {% endfor %}
                 </div>
-                {% endfor %}
             </div>
-        </div>
+        </a>
         {% endif %}
 
         {% if perms.app.view_product and perms.app.add_product %}
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Produtos</h4>
-            </div>
-            <div class="card-body">
-                <div class="card-content">
-                    <h1 class="m-0">{{ in_stock_count|default_if_none:0 }}</h1>
-                    <h5 class="card-subtitle">Total</h5>
+        <a href="{% url 'inventory' %}">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Produtos</h4>
+                </div>
+                <div class="card-body">
+                    <div class="card-content">
+                        <h1 class="m-0">{{ in_stock_count|default_if_none:0 }}</h1>
+                        <h5 class="card-subtitle">Total</h5>
+                    </div>
                 </div>
             </div>
-        </div>
+        </a>
         {% endif %}
 
         {% if perms.app.view_resupplyorder %}
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Pedidos</h4>
-            </div>
-            <div class="card-body">
-                <div class="card-content">
-                    <h1 class="m-0">{{ resupply_pending|default_if_none:0 }}</h1>
-                    <h5 class="card-subtitle">Pendente(s)</h5>
+        <a href="{% url 'resupply' %}?search=&status=1">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Pedidos</h4>
+                </div>
+                <div class="card-body">
+                    <div class="card-content">
+                        <h1 class="m-0">{{ resupply_pending|default_if_none:0 }}</h1>
+                        <h5 class="card-subtitle">Pendente(s)</h5>
+                    </div>
                 </div>
             </div>
-        </div>
+        </a>
         {% endif %}
     </div>
 </div>

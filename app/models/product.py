@@ -12,6 +12,8 @@ class Product(models.Model):
             MinLengthValidator(1, message="O campo deve conter pelo menos 1 caractere."),
             ProhibitNullCharactersValidator(message="Caracteres nulos não são permitidos.")
         ],
+        unique=True,
+        error_messages={"unique": "Produto com este nome já existe."}
     )
     description = models.CharField(
         max_length=200,

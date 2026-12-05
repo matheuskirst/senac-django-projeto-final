@@ -24,7 +24,9 @@ class ResupplyOrders(PermissionRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        last_filter_status = self.request.GET.get(key="status", default="")
 
         context["ResupplyOrderStatus"] = ResupplyOrderStatus
+        context["last_status"] = last_filter_status
 
         return context

@@ -20,7 +20,7 @@ class EmployeeProfile(models.Model):
     cpf = models.CharField(
         max_length=11,
         validators=[
-            MinLengthValidator(11, "O campo deve conter 11 caracteres."),
+            MinLengthValidator(11, "O campo deve conter 11 números."),
             validate_cpf,
         ],
         unique=True,

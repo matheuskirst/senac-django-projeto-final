@@ -50,6 +50,7 @@ Funcionários
                     <thead>
                         <tr class="table-bg table-sticky">
                             <th>Nome completo</th>
+                            <th>Usuário</th>
                             <th>CPF</th>
                             <th>Cargos</th>
                             <th class="text-center">Ações</th>
@@ -59,6 +60,7 @@ Funcionários
                         {% for employee in personnel %}
                         <tr class="table-zebra">
                             <td>{{ employee.first_name }} {{ employee.last_name}}</td>
+                            <td>{{ employee.user }}</td>
                             <td>{{ employee.cpf }}</td>
                             <td>
                                 {% if employee.user.groups.all|length > 0 %}
@@ -72,7 +74,7 @@ Funcionários
                             <td>
                                 <div class="d-flex gap-3">
                                     <a href="./{{ employee.id }}" class="btn btn-outline-primary">Editar</a>
-                                    <!-- <button class="btn btn-danger">Remover</button> -->
+                                    <!-- <button hx-get="{% url 'delete-employee' id=employee.pk %}" hx-trigger="click" class="btn btn-danger">Remover</button> -->
                                 </div>
                             </td>
                         </tr>

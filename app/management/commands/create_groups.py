@@ -26,7 +26,7 @@ class Command(BaseCommand):
             orders_perm = ['add_resupplyorder', 'view_resupplyorder', 'change_resupplyorder', 'delete_resupplyorder']
             ordersitem_perm = ['add_resupplyorderitem', 'view_resupplyorderitem', 'change_resupplyorderitem', 'delete_resupplyorderitem']
 
-            codenames = employee_perm + product_perm, stock_perm, orders_perm, ordersitem_perm
+            codenames = employee_perm + product_perm + stock_perm + orders_perm + ordersitem_perm
 
             permissions = Permission.objects.filter(content_type__app_label='app', codename__in=codenames)
             for permission in permissions.all():

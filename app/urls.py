@@ -16,7 +16,8 @@ from .views import (
     SearchProducts,
     ResupplyCheckinOrder,
     ResupplyCheckin,
-    ValidateResupplyItem
+    ValidateResupplyItem,
+    DeleteEmployee
 )
 
 urlpatterns = [
@@ -31,6 +32,7 @@ urlpatterns = [
 
     path("personnel/", ListPersonnel.as_view(), name="personnel"),
     path("personnel/register/", RegisterEmployee.as_view(), name="register-employee"),
+    path("personnel/delete/<int:id>/", DeleteEmployee.as_view(), name="delete-employee"),
     path("personnel/<int:id>/", EditEmployee.as_view(), name="edit-employee"),
 
     path("inventory/register/", RegisterProduct.as_view(), name="register-product"),

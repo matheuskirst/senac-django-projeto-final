@@ -12,3 +12,4 @@ from .search_products import SearchProducts
 from .resupply_checkin import ResupplyCheckin
 from .validate_resupply_order import ValidateResupplyItem
 from .resupply_checkin_order import ResupplyCheckinOrder
+from .delete_employee import DeleteEmployee

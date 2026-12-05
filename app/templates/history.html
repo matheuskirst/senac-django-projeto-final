@@ -59,9 +59,9 @@ Histórico de Movimento
                             <td>{{ record.product.sku }}</td>
                             <td>{{ record.get_movement_type_display }}</td>
                             <td>{{ record.quantity }}</td>
-                            <td>{{ record.user.employee_profile }}</td>
-                            <td class="{% if not record.description %}text-center{% endif %}">{{ record.description|default_if_none:"---" }}</td>
-                            <td class="text-center">{{ record.created_at|date:'d/m/Y - H:i' }}</td>
+                            <td>{{ record.user }}</td>
+                            <td>{{ record.description|default_if_none:"---" }}</td>
+                            <td>{{ record.created_at|date:'d/m/Y - H:i' }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
