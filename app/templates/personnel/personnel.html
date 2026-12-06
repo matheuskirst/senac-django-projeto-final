@@ -15,7 +15,7 @@ Funcionários
         <div class="d-flex flex-column">
             <div class="d-flex table-topbar">
                 <form action="" method="get" class="container justify-content-space-between align-items-end">
-                    <a href="{% url 'register-employee' %}" class="btn btn-outline-primary w-1">+ Registrar</a>
+                    <a href="{% url 'create-employee' %}" class="btn btn-outline-primary w-1">+ Registrar</a>
                     <div class="d-flex gap-3">
                         <div class="d-flex flex-column">
                             <label for="search" class="form-label">Pesquisar</label>
@@ -74,7 +74,6 @@ Funcionários
                             <td>
                                 <div class="d-flex gap-3">
                                     <a href="./{{ employee.id }}" class="btn btn-outline-primary">Editar</a>
-                                    <!-- <button hx-get="{% url 'delete-employee' id=employee.pk %}" hx-trigger="click" class="btn btn-danger">Remover</button> -->
                                 </div>
                             </td>
                         </tr>

@@ -4,13 +4,13 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.http import HttpResponseRedirect
 
-from ..enums import MovementType
-from ..models import Product, Category, Brand, InventoryRecord
+from ...enums import MovementType
+from ...models import Product, Category, Brand, InventoryRecord
 
-class EditProduct(PermissionRequiredMixin, UpdateView):
+class EditProductView(PermissionRequiredMixin, UpdateView):
     permission_required = ["app.view_product", "app.change_product"]
 
-    template_name = "edit-product.html"
+    template_name = "inventory/edit_product.html"
     model = Product
     pk_url_kwarg = 'id'
     fields = ["name", "category", "brand", "description", "stock_quantity", "reorder_point"]

@@ -2,10 +2,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from django.db.models import Q
 
-from ..models import Product
+from ...models import Product
 
-class SearchProducts(LoginRequiredMixin, ListView):
-    template_name = "components/search-products.html"
+class SearchProductsView(LoginRequiredMixin, ListView):
+    template_name = "inventory/search-products.html"
     model = Product
     context_object_name = "products"
 

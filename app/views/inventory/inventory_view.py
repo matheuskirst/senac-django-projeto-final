@@ -2,13 +2,13 @@ from django.db.models import Q
 from django.views.generic import ListView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 
-from ..enums import StockLevelStatus
-from ..models import Product, Category, Brand
+from ...enums import StockLevelStatus
+from ...models import Product, Category, Brand
 
-class ListInventory(PermissionRequiredMixin, ListView):
+class InventoryView(PermissionRequiredMixin, ListView):
     permission_required = ["app.view_product"]
 
-    template_name = "inventory.html"
+    template_name = "inventory/inventory.html"
     model = Product
     context_object_name = "inventory"
 

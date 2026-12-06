@@ -1,15 +1,4 @@
 from .dashboard import Dashboard
-from .edit_employee import EditEmployee
-from .edit_product import EditProduct
-from .history import ListHistory
-from .inventory import ListInventory
-from .list_personnel import ListPersonnel
-from .register_employee import RegisterEmployee
-from .register_product import RegisterProduct
-from .resupply_orders import ResupplyOrders
-from .create_resupply import CreateResupply
-from .search_products import SearchProducts
-from .resupply_checkin import ResupplyCheckin
-from .validate_resupply_order import ValidateResupplyItem
-from .resupply_checkin_order import ResupplyCheckinOrder
-from .delete_employee import DeleteEmployee
+from .personnel import CreateEmployeeView, EditEmployeeView, PersonnelView
+from .inventory import CreateProductView, EditProductView, InventoryView, MovementHistoryView, SearchProductsView
+from .resupply import CreateResupplyView, ResupplyOrdersView

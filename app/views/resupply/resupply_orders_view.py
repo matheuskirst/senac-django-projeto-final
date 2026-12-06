@@ -1,13 +1,13 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.views.generic import ListView
 
-from ..enums import ResupplyOrderStatus
-from ..models import ResupplyOrder
+from ...enums import ResupplyOrderStatus
+from ...models import ResupplyOrder
 
-class ResupplyOrders(PermissionRequiredMixin, ListView):
+class ResupplyOrdersView(PermissionRequiredMixin, ListView):
     permission_required = "app.view_resupplyorder"
 
-    template_name = "resupply-orders.html"
+    template_name = "resupply/resupply_orders.html"
     model = ResupplyOrder
     context_object_name = "orders"
 

@@ -5,13 +5,13 @@ from django.urls import reverse_lazy
 from django.views.generic import UpdateView
 from django.db import transaction
 
-from ..forms import EditEmployeeForm
-from ..models import EmployeeProfile
+from ...forms import EditEmployeeForm
+from ...models import EmployeeProfile
 
-class EditEmployee(PermissionRequiredMixin, UpdateView):
+class EditEmployeeView(PermissionRequiredMixin, UpdateView):
     permission_required = ["app.view_employeeprofile", "app.change_employeeprofile"]
 
-    template_name = "edit-employee.html"
+    template_name = "personnel/edit_employee.html"
     model = EmployeeProfile
     form_class = EditEmployeeForm
     pk_url_kwarg = 'id'

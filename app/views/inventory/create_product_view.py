@@ -4,13 +4,13 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.http import HttpResponseRedirect
 
-from ..forms import RegisterProductForm
-from ..models import Product, Category, Brand
+from ...forms import RegisterProductForm
+from ...models import Product, Category, Brand
 
-class RegisterProduct(PermissionRequiredMixin, FormView):
+class CreateProductView(PermissionRequiredMixin, FormView):
     permission_required = ["app.add_product"]
 
-    template_name = "register-product.html"
+    template_name = "inventory/create_product.html"
     form_class = RegisterProductForm
     success_url = reverse_lazy('inventory')
 

@@ -3,12 +3,12 @@ from django.views.generic import ListView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.models import Group
 
-from ..models import EmployeeProfile
+from ...models import EmployeeProfile
 
-class ListPersonnel(PermissionRequiredMixin, ListView):
+class PersonnelView(PermissionRequiredMixin, ListView):
     permission_required = ["app.view_employeeprofile"]
 
-    template_name = "personnel.html"
+    template_name = "personnel/personnel.html"
     model = EmployeeProfile
     context_object_name = "personnel"
 

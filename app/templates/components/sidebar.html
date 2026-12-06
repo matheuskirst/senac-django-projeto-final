@@ -11,10 +11,10 @@
                 </svg>
             </summary>
             <div class="collapsible-content">
-                <a href="{% url 'personnel' %}" class="nav-link">Lista de funcionários</a>
                 {% if perms.app.add_employeeprofile %}
-                <a href="{% url 'register-employee' %}" class="nav-link">Registrar novo funcionário</a>
+                <a href="{% url 'create-employee' %}" class="nav-link">Registrar novo funcionário</a>
                 {% endif %}
+                <a href="{% url 'personnel' %}" class="nav-link">Lista de funcionários</a>
             </div>
         </details>
         {% endif %}
@@ -29,7 +29,7 @@
             </summary>
             <div class="collapsible-content">
                 {% if perms.app.add_product %}
-                <a href="{% url 'register-product' %}" class="nav-link">Registrar novo produto</a>
+                <a href="{% url 'create-product' %}" class="nav-link">Registrar novo produto</a>
                 {% endif %}
 
                 <a href="{% url 'inventory' %}" class="nav-link">Ver Inventário</a>
@@ -56,9 +56,6 @@
                 
                 <a href="{% url 'resupply' %}" class="nav-link">Ver Pedidos</a>
 
-                <!-- {% if perms.app.view_resupplyorder %}
-                <a href="{% url 'resupply-checkin' %}" class="nav-link">Realizar Conferência</a>
-                {% endif %} -->
             </div>
         </details>
         {% endif %}

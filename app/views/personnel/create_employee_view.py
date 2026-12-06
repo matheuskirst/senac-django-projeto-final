@@ -6,13 +6,13 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.views.generic import FormView
 
-from ..forms import RegisterEmployeeForm
-from ..models import EmployeeProfile
+from ...forms import RegisterEmployeeForm
+from ...models import EmployeeProfile
 
-class RegisterEmployee(PermissionRequiredMixin, FormView):
+class CreateEmployeeView(PermissionRequiredMixin, FormView):
     permission_required = ["app.add_employeeprofile"]
 
-    template_name = "register-employee.html"
+    template_name = "personnel/create_employee.html"
     form_class = RegisterEmployeeForm
     success_url = reverse_lazy('personnel')
 

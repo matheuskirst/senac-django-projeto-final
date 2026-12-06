@@ -2,13 +2,13 @@ from django.db.models import Q
 from django.views.generic import ListView
 from django.contrib.auth.mixins import PermissionRequiredMixin
 
-from ..enums import MovementType
-from ..models import InventoryRecord
+from ...enums import MovementType
+from ...models import InventoryRecord
 
-class ListHistory(PermissionRequiredMixin, ListView):
+class MovementHistoryView(PermissionRequiredMixin, ListView):
     permission_required = ["app.view_inventoryrecord"]
 
-    template_name = "history.html"
+    template_name = "inventory/movement_history.html"
     model = InventoryRecord
     context_object_name = "history"
 

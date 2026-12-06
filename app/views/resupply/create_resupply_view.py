@@ -5,16 +5,16 @@ from django.shortcuts import redirect
 from django.views.generic import CreateView
 from django.urls import reverse_lazy
 
-from ..models import Product, ResupplyOrder, ResupplyOrderItem
-from ..enums import ResupplyOrderStatus
+from ...models import Product, ResupplyOrder, ResupplyOrderItem
+from ...enums import ResupplyOrderStatus
 
 
-class CreateResupply(PermissionRequiredMixin, CreateView):
+class CreateResupplyView(PermissionRequiredMixin, CreateView):
     permission_required = "app.add_resupplyorder"
 
     model = ResupplyOrder
     fields = []
-    template_name = "create-resupply.html"
+    template_name = "resupply/create_resupply.html"
     success_url = reverse_lazy("resupply")
 
     def form_valid(self, form):
